@@ -32,8 +32,16 @@ function buildTripTooltipEl(
   const toBase = trip.arrival.secondaryLocation
     ? `${trip.arrival.location}, ${trip.arrival.secondaryLocation}`
     : trip.arrival.location;
-  const fromLabel = trip.pickupAddress ? clipText(trip.pickupAddress) : fromBase;
-  const toLabel = trip.dropoffAddress ? clipText(trip.dropoffAddress) : toBase;
+  const fromLabel =
+    trip.pickupAddress &&
+    !trip.pickupAddress.toLowerCase().includes(trip.departure.location.toLowerCase())
+      ? clipText(`${fromBase} · ${trip.pickupAddress}`, 56)
+      : clipText(trip.pickupAddress || fromBase, 56);
+  const toLabel =
+    trip.dropoffAddress &&
+    !trip.dropoffAddress.toLowerCase().includes(trip.arrival.location.toLowerCase())
+      ? clipText(`${toBase} · ${trip.dropoffAddress}`, 56)
+      : clipText(trip.dropoffAddress || toBase, 56);
 
   const box = document.createElement("div");
   box.style.lineHeight = "1.35";
@@ -284,7 +292,11 @@ export function RouteMap({
             fillColor: color,
             fillOpacity: isSelected ? 1 : hasSelection ? 0.55 : 0.9,
           })
-            .bindTooltip(`${pin.city}: ${pin.address}`, { direction: "top" })
+            .bindTooltip(
+              `${trip.departure.location} → ${trip.arrival.location} · ${pin.city}: ${pin.address}`,
+              { direction: "top" }
+            )
+            .on("click", () => onSelectTrip(trip))
             .addTo(group);
         }
       } else if (isSelected) {

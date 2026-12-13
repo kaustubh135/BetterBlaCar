@@ -47,9 +47,12 @@ Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.
    ```javascript
    javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();
    ```
-2. Bookmark any page in Chrome, tap **Edit**, rename it to **`BetterBlaCar`**, and paste the copied code as the **URL**.
-3. Go to `https://www.blablacar.in` and search for your ride normally.
-4. While staying on that search results tab, tap the **Chrome address bar**, type `BetterBlaCar`, and tap your **`★ BetterBlaCar`** bookmark from the dropdown.
+2. **Important:** Do **not** paste this code directly into Chrome's address bar — Chrome treats pasted `javascript:...` code as a Google Search. Instead, save it inside a **Bookmark**:
+   - Tap Chrome's **`⋮` menu → `☆` (Bookmark this page)** → tap **Edit** at the bottom.
+   - Change **Name** to **`BetterBlaCar`**.
+   - Clear the old **URL** field, paste the copied `javascript:...` code there, and go back to save.
+3. Open `https://www.blablacar.in` and search for your ride normally.
+4. Staying on that search results tab, tap the **Chrome address bar**, type **`BetterBlaCar`**, and tap your **`★ BetterBlaCar`** bookmark from the suggestions list.
 5. Tap the floating **BetterBlaCar Filter & Map** button in the bottom-right corner.
 
 </details>

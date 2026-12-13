@@ -208,8 +208,7 @@ export function TripList({
     if (
       scrollToSelectedToken <= 0 ||
       scrollToSelectedToken === lastScrolledTokenRef.current ||
-      !selectedTripId ||
-      !isListVisible
+      !selectedTripId
     ) {
       return;
     }

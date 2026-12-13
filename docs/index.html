@@ -132,8 +132,23 @@
       <div class="card">
         <h2>Option B: Bookmarklet (Works on Stock Chrome Android &amp; Desktop)</h2>
         <p class="muted">
-          Desktop: drag this button to your bookmarks bar. Mobile Chrome: tap <strong>Copy
-          Bookmarklet</strong> below and save it as a bookmark URL.
+          Desktop: drag the blue button below to your bookmarks bar. Mobile Chrome: tap <strong>Copy
+          Bookmarklet Code</strong> and paste it inside a saved bookmark's <strong>URL</strong> field.
+        </p>
+        <p
+          style="
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 13px;
+            margin: 8px 0 12px;
+          "
+        >
+          <strong>Important on Android:</strong> Do <strong>not</strong> paste the code directly into
+          Chrome's address/search bar (Chrome will turn it into a Google Search). Always save it in a
+          <strong>Bookmark's URL</strong> first, then run it by typing <code>BetterBlaCar</code>.
         </p>
         <div>
           <a
@@ -150,15 +165,20 @@
         </div>
         <textarea id="bm-code" readonly>javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();</textarea>
         <ol>
+          <li>Tap <strong>Copy Bookmarklet Code</strong> above.</li>
+          <li>
+            <strong>Create the bookmark (Mobile Chrome):</strong> Tap Chrome's <code>⋮</code> menu →
+            <code>☆</code> (Bookmark this page) → tap <strong>Edit</strong> at the bottom → rename it
+            to <code>BetterBlaCar</code> → replace the <strong>URL</strong> box with the copied code
+            and save.
+          </li>
           <li>Open <code>https://www.blablacar.in</code> and run a normal ride search.</li>
           <li>
-            <strong>Desktop Chrome/Edge:</strong> Click the <strong>BetterBlaCar</strong> bookmark in
-            your bookmarks bar.
-          </li>
-          <li>
-            <strong>Stock Chrome Android:</strong> Tap the browser address bar while on the
-            BlaBlaCar search results page, type <code>BetterBlaCar</code>, and tap the saved
-            bookmark (<code>★</code>) from the dropdown.
+            <strong>Desktop Chrome/Edge:</strong> Click <strong>BetterBlaCar</strong> in your
+            bookmarks bar.<br />
+            <strong>Stock Chrome Android:</strong> Tap Chrome's address bar while staying on the
+            search results tab, type <code>BetterBlaCar</code>, and tap the saved bookmark
+            (<code>★ BetterBlaCar</code>) from the dropdown.
           </li>
         </ol>
       </div>

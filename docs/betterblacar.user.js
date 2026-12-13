@@ -10566,7 +10566,7 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
 `;
 
   // css-raw:C:\Users\kaust\Documents\Projects\BetterBlaCar\src\ui\styles.css
-  var styles_default = ':host {\n  all: initial;\n  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;\n  color: #0f172a;\n  box-sizing: border-box;\n}\n\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n.bbc-fab {\n  position: fixed;\n  right: 18px;\n  bottom: 18px;\n  z-index: 2147483000;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  background: #00aff5;\n  color: #ffffff;\n  border: none;\n  border-radius: 999px;\n  padding: 11px 18px;\n  font-size: 14px;\n  font-weight: 700;\n  cursor: pointer;\n  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);\n  transition: transform 0.15s ease, background 0.15s ease;\n}\n\n.bbc-fab:hover {\n  background: #0284c7;\n  transform: translateY(-1px);\n}\n\n.bbc-overlay {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483001;\n  background: #f8fafc;\n  display: flex;\n  flex-direction: column;\n  height: 100dvh;\n  width: 100vw;\n  overflow: hidden;\n  overscroll-behavior: contain;\n}\n\n/* Header */\n.bbc-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 10px 14px;\n  background: #ffffff;\n  border-bottom: 1px solid #e2e8f0;\n  flex-shrink: 0;\n}\n\n.bbc-brand {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-width: 0;\n}\n\n.bbc-logo-dot {\n  width: 28px;\n  height: 28px;\n  border-radius: 8px;\n  background: linear-gradient(135deg, #00aff5, #0369a1);\n  color: #fff;\n  display: grid;\n  place-items: center;\n  font-weight: 800;\n  font-size: 13px;\n  flex-shrink: 0;\n}\n\n.bbc-route-title {\n  font-size: 14px;\n  font-weight: 700;\n  color: #0f172a;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.bbc-route-sub {\n  font-size: 12px;\n  color: #64748b;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.bbc-header-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.bbc-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  background: #ffffff;\n  color: #0f172a;\n  font-size: 13px;\n  font-weight: 600;\n  padding: 7px 12px;\n  min-height: 36px;\n  cursor: pointer;\n  text-decoration: none;\n  transition: background 0.12s ease, border-color 0.12s ease;\n}\n\n.bbc-btn:hover:not(:disabled) {\n  background: #f1f5f9;\n}\n\n.bbc-btn:disabled {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n\n.bbc-btn-primary {\n  background: #00aff5;\n  border-color: #00aff5;\n  color: #ffffff;\n}\n\n.bbc-btn-primary:hover:not(:disabled) {\n  background: #0284c7;\n  border-color: #0284c7;\n}\n\n.bbc-btn-sm {\n  padding: 5px 10px;\n  min-height: 30px;\n  font-size: 12px;\n}\n\n.bbc-btn-xs {\n  padding: 3px 8px;\n  min-height: 26px;\n  font-size: 11px;\n}\n\n.bbc-btn-route-ready {\n  border-color: #bbf7d0;\n  background: #f0fdf4;\n  color: #166534;\n}\n\n/* Header Popover & Status Banners */\n.bbc-info-btn {\n  gap: 5px;\n}\n\n.bbc-status-dot {\n  display: inline-block;\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n}\n\n.bbc-dot-green {\n  background: #16a34a;\n}\n\n.bbc-dot-amber {\n  background: #d97706;\n}\n\n.bbc-dot-red {\n  background: #dc2626;\n}\n\n.bbc-dot-blue {\n  background: #0284c7;\n}\n\n.bbc-info-popover {\n  position: absolute;\n  top: calc(100% + 6px);\n  right: 0;\n  z-index: 2147483002;\n  width: 290px;\n  max-width: calc(100vw - 24px);\n  background: #ffffff;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  padding: 10px 12px;\n  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);\n}\n\n.bbc-icon-close {\n  border: none;\n  background: transparent;\n  color: #64748b;\n  cursor: pointer;\n  font-size: 13px;\n  padding: 2px 4px;\n}\n\n.bbc-alert-bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n  padding: 7px 14px;\n  background: #fee2e2;\n  color: #991b1b;\n  font-size: 12px;\n  font-weight: 600;\n  border-bottom: 1px solid #fecaca;\n}\n\n.bbc-status-bar {\n  padding: 6px 14px;\n  background: #eff6ff;\n  color: #1e40af;\n  font-size: 12px;\n  border-bottom: 1px solid #bfdbfe;\n}\n\n.bbc-loading-banner {\n  padding: 7px 10px;\n  border-radius: 8px;\n  background: #eff6ff;\n  color: #1e40af;\n  font-size: 12px;\n  font-weight: 600;\n  border: 1px solid #bfdbfe;\n}\n\n/* Diagnostics Bar */\n.bbc-diag {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 6px 14px;\n  background: #f1f5f9;\n  border-bottom: 1px solid #e2e8f0;\n  font-size: 12px;\n  color: #334155;\n  flex-shrink: 0;\n}\n\n.bbc-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px;\n  border-radius: 999px;\n  font-weight: 600;\n  font-size: 11px;\n}\n\n.bbc-pill-green {\n  background: #dcfce7;\n  color: #166534;\n}\n\n.bbc-pill-amber {\n  background: #fef3c7;\n  color: #92400e;\n}\n\n.bbc-pill-red {\n  background: #fee2e2;\n  color: #991b1b;\n}\n\n.bbc-pill-blue {\n  background: #e0f2fe;\n  color: #075985;\n}\n\n/* Mobile Tab Switcher & Summary */\n.bbc-mobile-tabs {\n  display: none;\n  padding: 6px 12px;\n  background: #ffffff;\n  border-bottom: 1px solid #e2e8f0;\n  gap: 6px;\n  flex-shrink: 0;\n}\n\n.bbc-mobile-summary {\n  display: none;\n  padding: 4px 12px;\n  background: #f1f5f9;\n  border-bottom: 1px solid #e2e8f0;\n  font-size: 11px;\n  font-weight: 600;\n  color: #475569;\n  flex-shrink: 0;\n}\n\n.bbc-mobile-map-card {\n  position: absolute;\n  bottom: 46px;\n  left: 10px;\n  right: 10px;\n  z-index: 600;\n  background: #ffffff;\n  border-radius: 10px;\n  padding: 10px 12px;\n  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2);\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n}\n\n.bbc-tab-btn {\n  flex: 1;\n  min-height: 36px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  background: #f8fafc;\n  font-size: 13px;\n  font-weight: 600;\n  color: #334155;\n  cursor: pointer;\n}\n\n.bbc-tab-btn.active {\n  background: #00aff5;\n  border-color: #00aff5;\n  color: #ffffff;\n}\n\n/* Main Workspace Layout */\n.bbc-main {\n  flex: 1;\n  min-height: 0;\n  display: grid;\n  grid-template-columns: 300px 410px 1fr;\n  grid-template-rows: 1fr;\n  overflow: hidden;\n}\n\n.bbc-pane {\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  background: #ffffff;\n}\n\n.bbc-filters-pane {\n  border-right: 1px solid #e2e8f0;\n  padding: 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n\n.bbc-list-pane {\n  border-right: 1px solid #e2e8f0;\n  background: #f8fafc;\n  padding: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.bbc-map-pane {\n  position: relative;\n  min-height: 0;\n  overflow: hidden;\n  background: #e2e8f0;\n}\n\n.bbc-map-container {\n  width: 100%;\n  height: 100%;\n  min-height: 280px;\n}\n\n.bbc-map-toolbar {\n  position: absolute;\n  top: 10px;\n  left: 54px;\n  right: 10px;\n  z-index: 500;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  pointer-events: none;\n}\n\n.bbc-map-toolbar > * {\n  pointer-events: auto;\n}\n\n.bbc-map-legend {\n  position: absolute;\n  bottom: 12px;\n  left: 12px;\n  z-index: 500;\n  background: rgba(255, 255, 255, 0.94);\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n  padding: 6px 10px;\n  font-size: 11px;\n  color: #334155;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);\n}\n\n.bbc-dot {\n  display: inline-block;\n  width: 9px;\n  height: 9px;\n  border-radius: 50%;\n  margin-right: 4px;\n}\n\n/* Filter Sections */\n.bbc-section {\n  background: #f8fafc;\n  border: 1px solid #e2e8f0;\n  border-radius: 10px;\n  padding: 11px;\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n}\n\n.bbc-section-title {\n  font-size: 12px;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: #475569;\n}\n\n.bbc-slider-row {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.bbc-slider-label {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.bbc-dist-readout {\n  font-size: 12px;\n  font-weight: 700;\n  color: #0369a1;\n}\n\n.bbc-dist-readout.is-any {\n  color: #0f766e;\n}\n\n.bbc-stop-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 6px 8px;\n  border-radius: 8px;\n  background: #ffffff;\n  border: 1px solid #e2e8f0;\n}\n\n.bbc-stop-meta {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  min-width: 0;\n  font-size: 12px;\n}\n\n.bbc-stop-label {\n  font-weight: 700;\n  color: #334155;\n  flex-shrink: 0;\n}\n\n.bbc-stop-name {\n  color: #0f172a;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.bbc-stop-actions {\n  display: flex;\n  gap: 4px;\n  flex-shrink: 0;\n}\n\n.bbc-more-toggle {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  width: 100%;\n  padding: 6px 8px;\n  border-radius: 8px;\n  border: 1px solid #e2e8f0;\n  background: #ffffff;\n  font-size: 12px;\n  font-weight: 600;\n  color: #334155;\n  cursor: pointer;\n}\n\n.bbc-more-toggle:hover {\n  background: #f1f5f9;\n}\n\n.bbc-more-body {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 8px;\n  border-radius: 8px;\n  background: #ffffff;\n  border: 1px solid #e2e8f0;\n}\n\n.bbc-range {\n  width: 100%;\n  accent-color: #00aff5;\n  cursor: pointer;\n}\n\n.bbc-select,\n.bbc-input {\n  width: 100%;\n  min-height: 36px;\n  padding: 6px 9px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  background: #ffffff;\n  color: #0f172a;\n  font-size: 13px;\n}\n\n.bbc-check-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  cursor: pointer;\n  min-height: 28px;\n}\n\n.bbc-chip-group {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.bbc-chip {\n  padding: 5px 9px;\n  border-radius: 999px;\n  border: 1px solid #cbd5e1;\n  background: #ffffff;\n  font-size: 12px;\n  font-weight: 600;\n  color: #334155;\n  cursor: pointer;\n}\n\n.bbc-chip.active {\n  background: #0ea5e9;\n  border-color: #0ea5e9;\n  color: #ffffff;\n}\n\n.bbc-chip-compact {\n  padding: 4px 8px;\n  font-size: 11px;\n}\n\n.bbc-input-sm {\n  min-height: 30px;\n  padding: 4px 8px;\n  font-size: 12px;\n}\n\n.bbc-area-block {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.bbc-area-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 600;\n  color: #334155;\n}\n\n.bbc-link-btn {\n  border: none;\n  background: transparent;\n  padding: 0;\n  color: #0284c7;\n  font-size: 11px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.bbc-link-btn:hover:not(:disabled) {\n  text-decoration: underline;\n}\n\n.bbc-address-hint {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 6px;\n  font-size: 11px;\n  color: #64748b;\n  line-height: 1.35;\n}\n\n.bbc-loaded-address {\n  font-size: 11px;\n  color: #475569;\n  padding-left: 12px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.bbc-suggestions {\n  list-style: none;\n  margin: 4px 0 0;\n  padding: 0;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n  background: #ffffff;\n  max-height: 180px;\n  overflow-y: auto;\n}\n\n.bbc-suggestion-item {\n  padding: 7px 9px;\n  font-size: 12px;\n  cursor: pointer;\n  border-bottom: 1px solid #f1f5f9;\n}\n\n.bbc-suggestion-item:hover {\n  background: #e0f2fe;\n}\n\n/* Trip Cards */\n.bbc-card {\n  background: #ffffff;\n  border: 1.5px solid #e2e8f0;\n  border-radius: 12px;\n  padding: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n  cursor: pointer;\n  transition: border-color 0.12s ease, box-shadow 0.12s ease;\n}\n\n.bbc-card:hover {\n  border-color: #38bdf8;\n}\n\n.bbc-card.selected {\n  border-color: #0284c7;\n  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.15);\n}\n\n.bbc-card-top {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 10px;\n}\n\n.bbc-time-line {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  flex-wrap: wrap;\n}\n\n.bbc-times {\n  font-size: 15px;\n  font-weight: 700;\n  color: #0f172a;\n}\n\n.bbc-duration-track {\n  font-size: 11px;\n  color: #64748b;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.bbc-price {\n  font-size: 16px;\n  font-weight: 800;\n  color: #0f172a;\n  white-space: nowrap;\n}\n\n.bbc-endpoints {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: 12px;\n  color: #334155;\n}\n\n.bbc-ep-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.bbc-ep-name {\n  font-weight: 600;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.bbc-dist-badge {\n  flex-shrink: 0;\n  padding: 2px 7px;\n  border-radius: 6px;\n  font-size: 11px;\n  font-weight: 700;\n}\n\n.bbc-dist-origin {\n  background: #dcfce7;\n  color: #166534;\n}\n\n.bbc-dist-dest {\n  background: #dbeafe;\n  color: #1e40af;\n}\n\n.bbc-dist-corridor {\n  background: #ede9fe;\n  color: #5b21b6;\n}\n\n.bbc-card-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding-top: 6px;\n  border-top: 1px solid #f1f5f9;\n}\n\n.bbc-driver {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  font-weight: 600;\n  color: #334155;\n}\n\n.bbc-amenity-icons {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 11px;\n  flex-shrink: 0;\n}\n\n.bbc-corridor-strip {\n  margin-top: 2px;\n  padding: 5px 8px;\n  border-radius: 7px;\n  background: #f5f3ff;\n  border: 1px solid #ddd6fe;\n  color: #5b21b6;\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1.35;\n}\n\n.bbc-card-preview {\n  border-style: dashed;\n  border-color: #93c5fd;\n  background: #f8fafc;\n}\n\n.bbc-preview-note {\n  margin-top: 2px;\n  font-size: 11px;\n  color: #475569;\n  line-height: 1.35;\n}\n\n.bbc-preview-header {\n  padding: 6px 10px;\n  border-radius: 8px;\n  background: #e0f2fe;\n  color: #075985;\n  font-size: 11px;\n  font-weight: 700;\n}\n\n.bbc-onroute-card {\n  background: #ffffff;\n  border: 1.5px solid #bae6fd;\n  border-radius: 12px;\n  padding: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.bbc-avatar {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  object-fit: cover;\n  background: #e2e8f0;\n  flex-shrink: 0;\n}\n\n.bbc-card-actions {\n  display: flex;\n  gap: 6px;\n  flex-shrink: 0;\n}\n\n.bbc-empty {\n  text-align: center;\n  padding: 28px 16px;\n  color: #475569;\n  font-size: 13px;\n  background: #ffffff;\n  border-radius: 12px;\n  border: 1px dashed #cbd5e1;\n}\n\n/* Tablet breakpoint */\n@media (max-width: 1080px) {\n  .bbc-main {\n    grid-template-columns: 270px 1fr;\n    grid-template-rows: 42vh 1fr;\n  }\n  .bbc-filters-pane {\n    grid-row: 1 / 3;\n  }\n  .bbc-map-pane {\n    grid-column: 2;\n    grid-row: 1;\n    border-bottom: 1px solid #e2e8f0;\n  }\n  .bbc-list-pane {\n    grid-column: 2;\n    grid-row: 2;\n    border-right: none;\n  }\n}\n\n/* Mobile breakpoint */\n@media (max-width: 767px) {\n  .bbc-header {\n    padding: 8px 10px;\n    flex-wrap: wrap;\n  }\n  .bbc-header-actions {\n    flex-wrap: wrap;\n  }\n  .bbc-mobile-tabs {\n    display: flex;\n  }\n  .bbc-mobile-summary {\n    display: block;\n  }\n  .bbc-main {\n    display: block;\n    position: relative;\n  }\n  .bbc-pane,\n  .bbc-map-pane {\n    height: 100%;\n    width: 100%;\n    border-right: none;\n    border-bottom: none;\n  }\n  .bbc-hidden-mobile {\n    display: none !important;\n  }\n  .bbc-fab {\n    right: 12px;\n    bottom: 12px;\n    padding: 10px 14px;\n    font-size: 13px;\n  }\n}\n';
+  var styles_default = ':host {\n  all: initial;\n  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;\n  color: #0f172a;\n  box-sizing: border-box;\n}\n\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n.bbc-fab {\n  position: fixed;\n  right: 18px;\n  bottom: 18px;\n  z-index: 2147483000;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  background: #00aff5;\n  color: #ffffff;\n  border: none;\n  border-radius: 999px;\n  padding: 11px 18px;\n  font-size: 14px;\n  font-weight: 700;\n  cursor: pointer;\n  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);\n  transition: transform 0.15s ease, background 0.15s ease;\n}\n\n.bbc-fab:hover {\n  background: #0284c7;\n  transform: translateY(-1px);\n}\n\n.bbc-overlay {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483001;\n  background: #f8fafc;\n  display: flex;\n  flex-direction: column;\n  height: 100dvh;\n  width: 100vw;\n  overflow: hidden;\n  overscroll-behavior: contain;\n}\n\n/* Header */\n.bbc-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 10px 14px;\n  background: #ffffff;\n  border-bottom: 1px solid #e2e8f0;\n  flex-shrink: 0;\n}\n\n.bbc-brand {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-width: 0;\n}\n\n.bbc-logo-dot {\n  width: 28px;\n  height: 28px;\n  border-radius: 8px;\n  background: linear-gradient(135deg, #00aff5, #0369a1);\n  color: #fff;\n  display: grid;\n  place-items: center;\n  font-weight: 800;\n  font-size: 13px;\n  flex-shrink: 0;\n}\n\n.bbc-route-title {\n  font-size: 14px;\n  font-weight: 700;\n  color: #0f172a;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.bbc-route-sub {\n  font-size: 12px;\n  color: #64748b;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.bbc-header-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.bbc-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  background: #ffffff;\n  color: #0f172a;\n  font-size: 13px;\n  font-weight: 600;\n  padding: 7px 12px;\n  min-height: 36px;\n  cursor: pointer;\n  text-decoration: none;\n  transition: background 0.12s ease, border-color 0.12s ease;\n}\n\n.bbc-btn:hover:not(:disabled) {\n  background: #f1f5f9;\n}\n\n.bbc-btn:disabled {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n\n.bbc-btn-primary {\n  background: #00aff5;\n  border-color: #00aff5;\n  color: #ffffff;\n}\n\n.bbc-btn-primary:hover:not(:disabled) {\n  background: #0284c7;\n  border-color: #0284c7;\n}\n\n.bbc-btn-sm {\n  padding: 5px 10px;\n  min-height: 30px;\n  font-size: 12px;\n}\n\n.bbc-btn-xs {\n  padding: 3px 8px;\n  min-height: 26px;\n  font-size: 11px;\n}\n\n.bbc-btn-route-ready {\n  border-color: #bbf7d0;\n  background: #f0fdf4;\n  color: #166534;\n}\n\n/* Header Popover & Status Banners */\n.bbc-info-btn {\n  gap: 5px;\n}\n\n.bbc-status-dot {\n  display: inline-block;\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n}\n\n.bbc-dot-green {\n  background: #16a34a;\n}\n\n.bbc-dot-amber {\n  background: #d97706;\n}\n\n.bbc-dot-red {\n  background: #dc2626;\n}\n\n.bbc-dot-blue {\n  background: #0284c7;\n}\n\n.bbc-info-popover {\n  position: fixed;\n  z-index: 2147483002;\n  width: 300px;\n  max-width: calc(100vw - 20px);\n  max-height: calc(100dvh - 80px);\n  overflow-y: auto;\n  background: #ffffff;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  padding: 10px 12px;\n  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);\n}\n\n.bbc-icon-close {\n  border: none;\n  background: transparent;\n  color: #64748b;\n  cursor: pointer;\n  font-size: 13px;\n  padding: 2px 4px;\n}\n\n.bbc-alert-bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n  padding: 7px 14px;\n  background: #fee2e2;\n  color: #991b1b;\n  font-size: 12px;\n  font-weight: 600;\n  border-bottom: 1px solid #fecaca;\n}\n\n.bbc-status-bar {\n  padding: 6px 14px;\n  background: #eff6ff;\n  color: #1e40af;\n  font-size: 12px;\n  border-bottom: 1px solid #bfdbfe;\n}\n\n.bbc-loading-banner {\n  padding: 7px 10px;\n  border-radius: 8px;\n  background: #eff6ff;\n  color: #1e40af;\n  font-size: 12px;\n  font-weight: 600;\n  border: 1px solid #bfdbfe;\n}\n\n/* Diagnostics Bar */\n.bbc-diag {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 6px 14px;\n  background: #f1f5f9;\n  border-bottom: 1px solid #e2e8f0;\n  font-size: 12px;\n  color: #334155;\n  flex-shrink: 0;\n}\n\n.bbc-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px;\n  border-radius: 999px;\n  font-weight: 600;\n  font-size: 11px;\n}\n\n.bbc-pill-green {\n  background: #dcfce7;\n  color: #166534;\n}\n\n.bbc-pill-amber {\n  background: #fef3c7;\n  color: #92400e;\n}\n\n.bbc-pill-red {\n  background: #fee2e2;\n  color: #991b1b;\n}\n\n.bbc-pill-blue {\n  background: #e0f2fe;\n  color: #075985;\n}\n\n/* Mobile Tab Switcher & Summary */\n.bbc-mobile-tabs {\n  display: none;\n  padding: 6px 12px;\n  background: #ffffff;\n  border-bottom: 1px solid #e2e8f0;\n  gap: 6px;\n  flex-shrink: 0;\n}\n\n.bbc-mobile-summary {\n  display: none;\n  padding: 4px 12px;\n  background: #f1f5f9;\n  border-bottom: 1px solid #e2e8f0;\n  font-size: 11px;\n  font-weight: 600;\n  color: #475569;\n  flex-shrink: 0;\n}\n\n.bbc-mobile-map-card {\n  position: absolute;\n  bottom: 52px;\n  left: 8px;\n  right: 8px;\n  z-index: 600;\n  background: #ffffff;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  padding: 9px 11px;\n  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.bbc-mobile-map-head {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n}\n\n.bbc-mobile-map-times {\n  display: flex;\n  align-items: baseline;\n  gap: 6px;\n  font-size: 13px;\n  font-weight: 700;\n  color: #0f172a;\n}\n\n.bbc-mobile-map-dur {\n  font-size: 11px;\n  font-weight: 500;\n  color: #64748b;\n}\n\n.bbc-mobile-map-foot {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n  padding-top: 5px;\n  border-top: 1px solid #f1f5f9;\n}\n\n.bbc-mobile-map-driver {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 11px;\n  font-weight: 600;\n  color: #475569;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.bbc-mobile-map-route-tag {\n  font-size: 10px;\n  font-weight: 700;\n  color: #0369a1;\n  flex-shrink: 0;\n}\n\n.bbc-mobile-map-route-tag.is-ready {\n  color: #166534;\n}\n\n@media (min-width: 768px) {\n  .bbc-mobile-map-card {\n    display: none;\n  }\n}\n\n.bbc-tab-btn {\n  flex: 1;\n  min-height: 36px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  background: #f8fafc;\n  font-size: 13px;\n  font-weight: 600;\n  color: #334155;\n  cursor: pointer;\n}\n\n.bbc-tab-btn.active {\n  background: #00aff5;\n  border-color: #00aff5;\n  color: #ffffff;\n}\n\n/* Main Workspace Layout */\n.bbc-main {\n  flex: 1;\n  min-height: 0;\n  display: grid;\n  grid-template-columns: 300px 410px 1fr;\n  grid-template-rows: 1fr;\n  overflow: hidden;\n}\n\n.bbc-pane {\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  background: #ffffff;\n}\n\n.bbc-filters-pane {\n  border-right: 1px solid #e2e8f0;\n  padding: 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n\n.bbc-list-pane {\n  border-right: 1px solid #e2e8f0;\n  background: #f8fafc;\n  padding: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.bbc-map-pane {\n  position: relative;\n  min-height: 0;\n  overflow: hidden;\n  background: #e2e8f0;\n}\n\n.bbc-map-container {\n  width: 100%;\n  height: 100%;\n  min-height: 280px;\n}\n\n.bbc-map-toolbar {\n  position: absolute;\n  top: 10px;\n  left: 54px;\n  right: 10px;\n  z-index: 500;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  pointer-events: none;\n}\n\n.bbc-map-toolbar > * {\n  pointer-events: auto;\n}\n\n.bbc-map-legend {\n  position: absolute;\n  bottom: 12px;\n  left: 12px;\n  z-index: 500;\n  background: rgba(255, 255, 255, 0.94);\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n  padding: 6px 10px;\n  font-size: 11px;\n  color: #334155;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);\n}\n\n.bbc-dot {\n  display: inline-block;\n  width: 9px;\n  height: 9px;\n  border-radius: 50%;\n  margin-right: 4px;\n}\n\n/* Filter Sections */\n.bbc-section {\n  background: #f8fafc;\n  border: 1px solid #e2e8f0;\n  border-radius: 10px;\n  padding: 11px;\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n}\n\n.bbc-section-title {\n  font-size: 12px;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: #475569;\n}\n\n.bbc-slider-row {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.bbc-slider-label {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.bbc-dist-readout {\n  font-size: 12px;\n  font-weight: 700;\n  color: #0369a1;\n}\n\n.bbc-dist-readout.is-any {\n  color: #0f766e;\n}\n\n.bbc-stop-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 6px 8px;\n  border-radius: 8px;\n  background: #ffffff;\n  border: 1px solid #e2e8f0;\n}\n\n.bbc-stop-meta {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  min-width: 0;\n  font-size: 12px;\n}\n\n.bbc-stop-label {\n  font-weight: 700;\n  color: #334155;\n  flex-shrink: 0;\n}\n\n.bbc-stop-name {\n  color: #0f172a;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.bbc-stop-actions {\n  display: flex;\n  gap: 4px;\n  flex-shrink: 0;\n}\n\n.bbc-more-toggle {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  width: 100%;\n  padding: 6px 8px;\n  border-radius: 8px;\n  border: 1px solid #e2e8f0;\n  background: #ffffff;\n  font-size: 12px;\n  font-weight: 600;\n  color: #334155;\n  cursor: pointer;\n}\n\n.bbc-more-toggle:hover {\n  background: #f1f5f9;\n}\n\n.bbc-more-body {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 8px;\n  border-radius: 8px;\n  background: #ffffff;\n  border: 1px solid #e2e8f0;\n}\n\n.bbc-range {\n  width: 100%;\n  accent-color: #00aff5;\n  cursor: pointer;\n}\n\n.bbc-select,\n.bbc-input {\n  width: 100%;\n  min-height: 36px;\n  padding: 6px 9px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  background: #ffffff;\n  color: #0f172a;\n  font-size: 13px;\n}\n\n.bbc-check-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  cursor: pointer;\n  min-height: 28px;\n}\n\n.bbc-chip-group {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.bbc-chip {\n  padding: 5px 9px;\n  border-radius: 999px;\n  border: 1px solid #cbd5e1;\n  background: #ffffff;\n  font-size: 12px;\n  font-weight: 600;\n  color: #334155;\n  cursor: pointer;\n}\n\n.bbc-chip.active {\n  background: #0ea5e9;\n  border-color: #0ea5e9;\n  color: #ffffff;\n}\n\n.bbc-chip-compact {\n  padding: 4px 8px;\n  font-size: 11px;\n}\n\n.bbc-input-sm {\n  min-height: 30px;\n  padding: 4px 8px;\n  font-size: 12px;\n}\n\n.bbc-area-block {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.bbc-area-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 600;\n  color: #334155;\n}\n\n.bbc-link-btn {\n  border: none;\n  background: transparent;\n  padding: 0;\n  color: #0284c7;\n  font-size: 11px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.bbc-link-btn:hover:not(:disabled) {\n  text-decoration: underline;\n}\n\n.bbc-address-hint {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 6px;\n  font-size: 11px;\n  color: #64748b;\n  line-height: 1.35;\n}\n\n.bbc-loaded-address {\n  font-size: 11px;\n  color: #475569;\n  padding-left: 12px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.bbc-suggestions {\n  list-style: none;\n  margin: 4px 0 0;\n  padding: 0;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n  background: #ffffff;\n  max-height: 180px;\n  overflow-y: auto;\n}\n\n.bbc-suggestion-item {\n  padding: 7px 9px;\n  font-size: 12px;\n  cursor: pointer;\n  border-bottom: 1px solid #f1f5f9;\n}\n\n.bbc-suggestion-item:hover {\n  background: #e0f2fe;\n}\n\n/* Trip Cards */\n.bbc-card {\n  background: #ffffff;\n  border: 1.5px solid #e2e8f0;\n  border-radius: 12px;\n  padding: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n  cursor: pointer;\n  transition: border-color 0.12s ease, box-shadow 0.12s ease;\n}\n\n.bbc-card:hover {\n  border-color: #38bdf8;\n}\n\n.bbc-card.selected {\n  border-color: #0284c7;\n  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.15);\n}\n\n.bbc-card-top {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 10px;\n}\n\n.bbc-time-line {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  flex-wrap: wrap;\n}\n\n.bbc-times {\n  font-size: 15px;\n  font-weight: 700;\n  color: #0f172a;\n}\n\n.bbc-duration-track {\n  font-size: 11px;\n  color: #64748b;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.bbc-price {\n  font-size: 16px;\n  font-weight: 800;\n  color: #0f172a;\n  white-space: nowrap;\n}\n\n.bbc-endpoints {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: 12px;\n  color: #334155;\n}\n\n.bbc-ep-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.bbc-ep-name {\n  font-weight: 600;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.bbc-dist-badge {\n  flex-shrink: 0;\n  padding: 2px 7px;\n  border-radius: 6px;\n  font-size: 11px;\n  font-weight: 700;\n}\n\n.bbc-dist-origin {\n  background: #dcfce7;\n  color: #166534;\n}\n\n.bbc-dist-dest {\n  background: #dbeafe;\n  color: #1e40af;\n}\n\n.bbc-dist-corridor {\n  background: #ede9fe;\n  color: #5b21b6;\n}\n\n.bbc-card-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding-top: 6px;\n  border-top: 1px solid #f1f5f9;\n}\n\n.bbc-driver {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  font-weight: 600;\n  color: #334155;\n}\n\n.bbc-amenity-icons {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 11px;\n  flex-shrink: 0;\n}\n\n.bbc-corridor-strip {\n  margin-top: 2px;\n  padding: 5px 8px;\n  border-radius: 7px;\n  background: #f5f3ff;\n  border: 1px solid #ddd6fe;\n  color: #5b21b6;\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1.35;\n}\n\n.bbc-card-preview {\n  border-style: dashed;\n  border-color: #93c5fd;\n  background: #f8fafc;\n}\n\n.bbc-preview-note {\n  margin-top: 2px;\n  font-size: 11px;\n  color: #475569;\n  line-height: 1.35;\n}\n\n.bbc-preview-header {\n  padding: 6px 10px;\n  border-radius: 8px;\n  background: #e0f2fe;\n  color: #075985;\n  font-size: 11px;\n  font-weight: 700;\n}\n\n.bbc-onroute-card {\n  background: #ffffff;\n  border: 1.5px solid #bae6fd;\n  border-radius: 12px;\n  padding: 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.bbc-avatar {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  object-fit: cover;\n  background: #e2e8f0;\n  flex-shrink: 0;\n}\n\n.bbc-card-actions {\n  display: flex;\n  gap: 6px;\n  flex-shrink: 0;\n}\n\n.bbc-empty {\n  text-align: center;\n  padding: 28px 16px;\n  color: #475569;\n  font-size: 13px;\n  background: #ffffff;\n  border-radius: 12px;\n  border: 1px dashed #cbd5e1;\n}\n\n/* Tablet breakpoint */\n@media (max-width: 1080px) {\n  .bbc-main {\n    grid-template-columns: 270px 1fr;\n    grid-template-rows: 42vh 1fr;\n  }\n  .bbc-filters-pane {\n    grid-row: 1 / 3;\n  }\n  .bbc-map-pane {\n    grid-column: 2;\n    grid-row: 1;\n    border-bottom: 1px solid #e2e8f0;\n  }\n  .bbc-list-pane {\n    grid-column: 2;\n    grid-row: 2;\n    border-right: none;\n  }\n}\n\n/* Mobile breakpoint */\n@media (max-width: 767px) {\n  .bbc-header {\n    padding: 8px 10px;\n    flex-wrap: wrap;\n    gap: 6px;\n  }\n  .bbc-brand {\n    width: 100%;\n  }\n  .bbc-header-actions {\n    width: 100%;\n    max-width: 100%;\n    flex-shrink: 1;\n    flex-wrap: wrap;\n    gap: 6px;\n  }\n  .bbc-map-legend {\n    bottom: 22px;\n    left: 8px;\n    padding: 4px 8px;\n    gap: 8px;\n    font-size: 10px;\n  }\n  .bbc-mobile-tabs {\n    display: flex;\n  }\n  .bbc-mobile-summary {\n    display: block;\n  }\n  .bbc-main {\n    display: block;\n    position: relative;\n  }\n  .bbc-pane,\n  .bbc-map-pane {\n    height: 100%;\n    width: 100%;\n    border-right: none;\n    border-bottom: none;\n  }\n  .bbc-hidden-mobile {\n    display: none !important;\n  }\n  .bbc-fab {\n    right: 12px;\n    bottom: 12px;\n    padding: 10px 14px;\n    font-size: 13px;\n  }\n}\n';
 
   // src/core/geo.ts
   var EARTH_RADIUS_KM = 6371.0088;
@@ -11844,6 +11844,16 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
   }
 
   // src/ui/components/DiagnosticsBar.tsx
+  function computePopoverCoords(trigger) {
+    const rect = trigger.getBoundingClientRect();
+    const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+    const width = Math.min(300, Math.max(220, vw - 20));
+    const left = Math.round(Math.max(10, Math.min(rect.right - width, vw - width - 10)));
+    const top = Math.round(Math.max(10, Math.min(rect.bottom + 6, Math.max(10, vh - 160))));
+    const maxHeight = Math.max(140, vh - top - 14);
+    return { top, left, width, maxHeight };
+  }
   function DiagnosticsBar({
     health,
     loadedCount,
@@ -11855,17 +11865,40 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
     onOpenIncognito
   }) {
     const [open, setOpen] = d2(false);
+    const [coords, setCoords] = d2(null);
+    const btnRef = A2(null);
+    h2(() => {
+      if (!open) return;
+      const sync = () => {
+        if (btnRef.current) {
+          setCoords(computePopoverCoords(btnRef.current));
+        }
+      };
+      sync();
+      window.addEventListener("resize", sync);
+      return () => window.removeEventListener("resize", sync);
+    }, [open]);
+    const handleToggle = () => {
+      setOpen((prev) => {
+        const next = !prev;
+        if (next && btnRef.current) {
+          setCoords(computePopoverCoords(btnRef.current));
+        }
+        return next;
+      });
+    };
     const statusTone = health.circuitBreakerTripped ? "bbc-dot-red" : health.authMode === "guest" ? "bbc-dot-green" : health.authMode === "authenticated" ? "bbc-dot-amber" : "bbc-dot-blue";
     const statusShort = health.circuitBreakerTripped ? "Paused" : health.authMode === "guest" ? "Guest" : health.authMode === "authenticated" ? "Signed in" : "Active";
     return /* @__PURE__ */ u3("div", { style: { position: "relative", display: "inline-flex", alignItems: "center", gap: "6px" }, children: [
       /* @__PURE__ */ u3(
         "button",
         {
+          ref: btnRef,
           type: "button",
           class: "bbc-btn bbc-btn-sm bbc-info-btn",
           "aria-expanded": open,
           title: "Session & rate-limit details",
-          onClick: () => setOpen((prev) => !prev),
+          onClick: handleToggle,
           children: [
             /* @__PURE__ */ u3("span", { class: `bbc-status-dot ${statusTone}` }),
             /* @__PURE__ */ u3("span", { children: [
@@ -11875,64 +11908,78 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
           ]
         }
       ),
-      open && /* @__PURE__ */ u3("div", { class: "bbc-info-popover", role: "dialog", "aria-label": "Session info", children: [
-        /* @__PURE__ */ u3("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }, children: [
-          /* @__PURE__ */ u3("strong", { style: { fontSize: "12px", color: "#0f172a" }, children: "Session & Activity" }),
-          /* @__PURE__ */ u3(
-            "button",
-            {
-              type: "button",
-              class: "bbc-icon-close",
-              onClick: () => setOpen(false),
-              "aria-label": "Close session info",
-              children: "\u2715"
-            }
-          )
-        ] }),
-        /* @__PURE__ */ u3("div", { style: { fontSize: "12px", color: "#334155", display: "flex", flexDirection: "column", gap: "6px" }, children: [
-          /* @__PURE__ */ u3("div", { children: [
-            /* @__PURE__ */ u3("strong", { children: "Mode:" }),
-            " ",
-            health.authMode === "guest" ? "Guest session (not signed into an account)" : health.authMode === "authenticated" ? onOpenIncognito ? "Signed-in tab (use Guest Incognito below for heavy route browsing)" : "Signed-in tab (use a Private/Incognito tab for heavy route browsing)" : "Standard browser session"
-          ] }),
-          /* @__PURE__ */ u3("div", { children: [
-            /* @__PURE__ */ u3("strong", { children: "Rides:" }),
-            " ",
-            matchedCount,
-            " matching \xB7 ",
-            loadedCount,
-            " loaded",
-            totalAvailableCount !== null && totalAvailableCount > loadedCount ? ` (${totalAvailableCount} total on BlaBlaCar)` : ""
-          ] }),
-          /* @__PURE__ */ u3("div", { children: [
-            /* @__PURE__ */ u3("strong", { children: "Cached routes:" }),
-            " ",
-            routesCachedCount,
-            " stored locally (6h cache) \xB7",
-            " ",
-            /* @__PURE__ */ u3("strong", { children: "Requests:" }),
-            " ",
-            health.requestsMade
-          ] }),
-          health.circuitBreakerTripped && /* @__PURE__ */ u3("div", { class: "bbc-pill bbc-pill-red", style: { justifyContent: "space-between", padding: "6px 8px" }, children: [
-            /* @__PURE__ */ u3("span", { children: health.lastError ?? "Requests paused after challenge" }),
-            /* @__PURE__ */ u3("button", { type: "button", class: "bbc-btn bbc-btn-sm", onClick: onResetCircuitBreaker, children: "Resume" })
-          ] }),
-          onOpenIncognito && !inIncognito && /* @__PURE__ */ u3(
-            "button",
-            {
-              type: "button",
-              class: "bbc-btn bbc-btn-sm",
-              style: { width: "100%", marginTop: "2px" },
-              onClick: () => {
-                setOpen(false);
-                onOpenIncognito();
-              },
-              children: "\u{1F576} Open Search in Guest Incognito"
-            }
-          )
-        ] })
-      ] })
+      open && /* @__PURE__ */ u3(
+        "div",
+        {
+          class: "bbc-info-popover",
+          role: "dialog",
+          "aria-label": "Session info",
+          style: coords ? {
+            top: `${coords.top}px`,
+            left: `${coords.left}px`,
+            width: `${coords.width}px`,
+            maxHeight: `${coords.maxHeight}px`
+          } : void 0,
+          children: [
+            /* @__PURE__ */ u3("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }, children: [
+              /* @__PURE__ */ u3("strong", { style: { fontSize: "12px", color: "#0f172a" }, children: "Session & Activity" }),
+              /* @__PURE__ */ u3(
+                "button",
+                {
+                  type: "button",
+                  class: "bbc-icon-close",
+                  onClick: () => setOpen(false),
+                  "aria-label": "Close session info",
+                  children: "\u2715"
+                }
+              )
+            ] }),
+            /* @__PURE__ */ u3("div", { style: { fontSize: "12px", color: "#334155", display: "flex", flexDirection: "column", gap: "6px" }, children: [
+              /* @__PURE__ */ u3("div", { children: [
+                /* @__PURE__ */ u3("strong", { children: "Mode:" }),
+                " ",
+                health.authMode === "guest" ? "Guest session (not signed into an account)" : health.authMode === "authenticated" ? onOpenIncognito ? "Signed-in tab (use Guest Incognito below for heavy route browsing)" : "Signed-in tab (use a Private/Incognito tab for heavy route browsing)" : "Standard browser session"
+              ] }),
+              /* @__PURE__ */ u3("div", { children: [
+                /* @__PURE__ */ u3("strong", { children: "Rides:" }),
+                " ",
+                matchedCount,
+                " matching \xB7 ",
+                loadedCount,
+                " loaded",
+                totalAvailableCount !== null && totalAvailableCount > loadedCount ? ` (${totalAvailableCount} total on BlaBlaCar)` : ""
+              ] }),
+              /* @__PURE__ */ u3("div", { children: [
+                /* @__PURE__ */ u3("strong", { children: "Cached routes:" }),
+                " ",
+                routesCachedCount,
+                " stored locally (6h cache) \xB7",
+                " ",
+                /* @__PURE__ */ u3("strong", { children: "Requests:" }),
+                " ",
+                health.requestsMade
+              ] }),
+              health.circuitBreakerTripped && /* @__PURE__ */ u3("div", { class: "bbc-pill bbc-pill-red", style: { justifyContent: "space-between", padding: "6px 8px" }, children: [
+                /* @__PURE__ */ u3("span", { children: health.lastError ?? "Requests paused after challenge" }),
+                /* @__PURE__ */ u3("button", { type: "button", class: "bbc-btn bbc-btn-sm", onClick: onResetCircuitBreaker, children: "Resume" })
+              ] }),
+              onOpenIncognito && !inIncognito && /* @__PURE__ */ u3(
+                "button",
+                {
+                  type: "button",
+                  class: "bbc-btn bbc-btn-sm",
+                  style: { width: "100%", marginTop: "2px" },
+                  onClick: () => {
+                    setOpen(false);
+                    onOpenIncognito();
+                  },
+                  children: "\u{1F576} Open Search in Guest Incognito"
+                }
+              )
+            ] })
+          ]
+        }
+      )
     ] });
   }
 
@@ -12557,8 +12604,8 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
   function buildTripTooltipEl(trip, focus) {
     const fromBase = trip.departure.secondaryLocation ? `${trip.departure.location}, ${trip.departure.secondaryLocation}` : trip.departure.location;
     const toBase = trip.arrival.secondaryLocation ? `${trip.arrival.location}, ${trip.arrival.secondaryLocation}` : trip.arrival.location;
-    const fromLabel = trip.pickupAddress ? clipText(trip.pickupAddress) : fromBase;
-    const toLabel = trip.dropoffAddress ? clipText(trip.dropoffAddress) : toBase;
+    const fromLabel = trip.pickupAddress && !trip.pickupAddress.toLowerCase().includes(trip.departure.location.toLowerCase()) ? clipText(`${fromBase} \xB7 ${trip.pickupAddress}`, 56) : clipText(trip.pickupAddress || fromBase, 56);
+    const toLabel = trip.dropoffAddress && !trip.dropoffAddress.toLowerCase().includes(trip.arrival.location.toLowerCase()) ? clipText(`${toBase} \xB7 ${trip.dropoffAddress}`, 56) : clipText(trip.dropoffAddress || toBase, 56);
     const box = document.createElement("div");
     box.style.lineHeight = "1.35";
     const title = document.createElement("div");
@@ -12759,7 +12806,10 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
               weight: 1.5,
               fillColor: color,
               fillOpacity: isSelected ? 1 : hasSelection ? 0.55 : 0.9
-            }).bindTooltip(`${pin.city}: ${pin.address}`, { direction: "top" }).addTo(group);
+            }).bindTooltip(
+              `${trip.departure.location} \u2192 ${trip.arrival.location} \xB7 ${pin.city}: ${pin.address}`,
+              { direction: "top" }
+            ).on("click", () => onSelectTrip(trip)).addTo(group);
           }
         } else if (isSelected) {
           import_leaflet.default.polyline([depLatLng, arrLatLng], {
@@ -12991,7 +13041,7 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
     const cardElsRef = A2(/* @__PURE__ */ new Map());
     const lastScrolledTokenRef = A2(0);
     h2(() => {
-      if (scrollToSelectedToken <= 0 || scrollToSelectedToken === lastScrolledTokenRef.current || !selectedTripId || !isListVisible) {
+      if (scrollToSelectedToken <= 0 || scrollToSelectedToken === lastScrolledTokenRef.current || !selectedTripId) {
         return;
       }
       const cardEl = cardElsRef.current.get(selectedTripId);
@@ -13666,7 +13716,15 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
                 arrivalAreas,
                 routesCachedCount: routesById.size,
                 onChangeFilters: setFilters,
-                onTogglePinMode: (mode) => setPinMode((prev) => prev === mode ? "none" : mode),
+                onTogglePinMode: (mode) => {
+                  setPinMode((prev) => {
+                    const next = prev === mode ? "none" : mode;
+                    if (next !== "none") {
+                      setMobileTab("map");
+                    }
+                    return next;
+                  });
+                },
                 onSearchSuggestions: onSearchPlaces,
                 onSelectSuggestion: handleSelectSuggestion,
                 onBatchFetchRoutes: () => void handleBatchFetchRoutes(),
@@ -13731,7 +13789,7 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
               onSelectTrip: (trip) => {
                 setSelectedTripId(trip.id);
                 setScrollToSelectedToken((n2) => n2 + 1);
-                if (mobileTab === "map") {
+                if (!failedRouteIds.has(trip.id)) {
                   void handleFetchRoute(trip);
                 }
               },
@@ -13739,35 +13797,93 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
             }
           ),
           selectedTrip && mobileTab === "map" && /* @__PURE__ */ u3("div", { class: "bbc-mobile-map-card", children: [
-            /* @__PURE__ */ u3("div", { style: { minWidth: 0, fontSize: "12px" }, children: [
-              /* @__PURE__ */ u3("div", { style: { fontWeight: 700 }, children: [
-                selectedTrip.departure.time,
-                " \u2192 ",
-                selectedTrip.arrival.time,
-                " \xB7",
-                " ",
-                selectedTrip.priceFormatted
+            /* @__PURE__ */ u3("div", { class: "bbc-mobile-map-head", children: [
+              /* @__PURE__ */ u3("div", { class: "bbc-mobile-map-times", children: [
+                /* @__PURE__ */ u3("span", { children: [
+                  selectedTrip.departure.time,
+                  " \u2192 ",
+                  selectedTrip.arrival.time
+                ] }),
+                selectedTrip.durationLabel && /* @__PURE__ */ u3("span", { class: "bbc-mobile-map-dur", children: [
+                  "(",
+                  selectedTrip.durationLabel,
+                  ")"
+                ] })
               ] }),
-              /* @__PURE__ */ u3("div", { style: { color: "#475569" }, children: [
-                selectedTrip.driver.name,
-                " \xB7 ",
-                selectedTrip.effectivePickupKm.toFixed(1),
-                " km /",
-                " ",
-                selectedTrip.effectiveDropoffKm.toFixed(1),
-                " km"
+              /* @__PURE__ */ u3("div", { style: { display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }, children: [
+                /* @__PURE__ */ u3("span", { style: { fontWeight: 800, fontSize: "14px", color: "#0f172a" }, children: selectedTrip.priceFormatted }),
+                /* @__PURE__ */ u3(
+                  "button",
+                  {
+                    type: "button",
+                    class: "bbc-icon-close",
+                    "aria-label": "Close ride details",
+                    onClick: () => setSelectedTripId(null),
+                    children: "\u2715"
+                  }
+                )
               ] })
             ] }),
-            /* @__PURE__ */ u3(
-              "a",
-              {
-                class: "bbc-btn bbc-btn-sm bbc-btn-primary",
-                href: selectedTrip.tripUrl,
-                target: "_blank",
-                rel: "noopener noreferrer",
-                children: "Book \u2197"
-              }
-            )
+            /* @__PURE__ */ u3("div", { class: "bbc-endpoints", style: { gap: "3px" }, children: [
+              /* @__PURE__ */ u3("div", { class: "bbc-ep-row", children: [
+                /* @__PURE__ */ u3("span", { class: "bbc-ep-name", children: [
+                  "\u25CF ",
+                  selectedTrip.departure.location,
+                  selectedTrip.departure.secondaryLocation ? `, ${selectedTrip.departure.secondaryLocation}` : ""
+                ] }),
+                /* @__PURE__ */ u3("span", { class: "bbc-dist-badge bbc-dist-origin", children: formatDistanceKm(selectedTrip.effectivePickupKm) })
+              ] }),
+              selectedTrip.pickupAddress && selectedTrip.pickupAddress.toLowerCase() !== selectedTrip.departure.location.toLowerCase() && /* @__PURE__ */ u3("div", { class: "bbc-loaded-address", title: selectedTrip.pickupAddress, children: [
+                "\u{1F4CD} ",
+                selectedTrip.pickupAddress
+              ] }),
+              /* @__PURE__ */ u3("div", { class: "bbc-ep-row", children: [
+                /* @__PURE__ */ u3("span", { class: "bbc-ep-name", children: [
+                  "\u25A0 ",
+                  selectedTrip.arrival.location,
+                  selectedTrip.arrival.secondaryLocation ? `, ${selectedTrip.arrival.secondaryLocation}` : ""
+                ] }),
+                /* @__PURE__ */ u3("span", { class: "bbc-dist-badge bbc-dist-dest", children: formatDistanceKm(selectedTrip.effectiveDropoffKm) })
+              ] }),
+              selectedTrip.dropoffAddress && selectedTrip.dropoffAddress.toLowerCase() !== selectedTrip.arrival.location.toLowerCase() && /* @__PURE__ */ u3("div", { class: "bbc-loaded-address", title: selectedTrip.dropoffAddress, children: [
+                "\u{1F3C1} ",
+                selectedTrip.dropoffAddress
+              ] })
+            ] }),
+            /* @__PURE__ */ u3("div", { class: "bbc-mobile-map-foot", children: [
+              /* @__PURE__ */ u3("div", { class: "bbc-mobile-map-driver", children: [
+                /* @__PURE__ */ u3("span", { children: [
+                  selectedTrip.driver.name,
+                  selectedTrip.driver.rating !== null ? ` \xB7 \u2605 ${selectedTrip.driver.rating.toFixed(1)}` : "",
+                  selectedTrip.hasVerifiedDriver ? " \u2713" : ""
+                ] }),
+                loadingRouteIds.has(selectedTrip.id) ? /* @__PURE__ */ u3("span", { class: "bbc-mobile-map-route-tag", children: "Loading route\u2026" }) : routesById.has(selectedTrip.id) ? /* @__PURE__ */ u3("span", { class: "bbc-mobile-map-route-tag is-ready", children: "\u2713 Route" }) : null
+              ] }),
+              /* @__PURE__ */ u3("div", { style: { display: "flex", gap: "6px", flexShrink: 0 }, children: [
+                /* @__PURE__ */ u3(
+                  "button",
+                  {
+                    type: "button",
+                    class: "bbc-btn bbc-btn-xs",
+                    onClick: () => {
+                      setScrollToSelectedToken((n2) => n2 + 1);
+                      setMobileTab("list");
+                    },
+                    children: "Details"
+                  }
+                ),
+                /* @__PURE__ */ u3(
+                  "a",
+                  {
+                    class: "bbc-btn bbc-btn-xs bbc-btn-primary",
+                    href: selectedTrip.tripUrl,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    children: "Book \u2197"
+                  }
+                )
+              ] })
+            ] })
           ] })
         ] })
       ] })

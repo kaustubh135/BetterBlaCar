@@ -7,7 +7,7 @@ import {
   getCorridorCandidates,
   scoreTrips,
 } from "../../core/filters";
-import { evaluateCorridorMatch, formatRadiusLimit } from "../../core/geo";
+import { evaluateCorridorMatch, formatDistanceKm, formatRadiusLimit } from "../../core/geo";
 import type {
   Coordinates,
   FilterState,
@@ -640,7 +640,15 @@ export function App({
             arrivalAreas={arrivalAreas}
             routesCachedCount={routesById.size}
             onChangeFilters={setFilters}
-            onTogglePinMode={(mode) => setPinMode((prev) => (prev === mode ? "none" : mode))}
+            onTogglePinMode={(mode) => {
+              setPinMode((prev) => {
+                const next = prev === mode ? "none" : mode;
+                if (next !== "none") {
+                  setMobileTab("map");
+                }
+                return next;
+              });
+            }}
             onSearchSuggestions={onSearchPlaces}
             onSelectSuggestion={handleSelectSuggestion}
             onBatchFetchRoutes={() => void handleBatchFetchRoutes()}
@@ -709,7 +717,7 @@ export function App({
             onSelectTrip={(trip) => {
               setSelectedTripId(trip.id);
               setScrollToSelectedToken((n) => n + 1);
-              if (mobileTab === "map") {
+              if (!failedRouteIds.has(trip.id)) {
                 void handleFetchRoute(trip);
               }
             }}
@@ -718,24 +726,106 @@ export function App({
 
           {selectedTrip && mobileTab === "map" && (
             <div class="bbc-mobile-map-card">
-              <div style={{ minWidth: 0, fontSize: "12px" }}>
-                <div style={{ fontWeight: 700 }}>
-                  {selectedTrip.departure.time} → {selectedTrip.arrival.time} ·{" "}
-                  {selectedTrip.priceFormatted}
+              <div class="bbc-mobile-map-head">
+                <div class="bbc-mobile-map-times">
+                  <span>
+                    {selectedTrip.departure.time} → {selectedTrip.arrival.time}
+                  </span>
+                  {selectedTrip.durationLabel && (
+                    <span class="bbc-mobile-map-dur">({selectedTrip.durationLabel})</span>
+                  )}
                 </div>
-                <div style={{ color: "#475569" }}>
-                  {selectedTrip.driver.name} · {selectedTrip.effectivePickupKm.toFixed(1)} km /{" "}
-                  {selectedTrip.effectiveDropoffKm.toFixed(1)} km
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
+                  <span style={{ fontWeight: 800, fontSize: "14px", color: "#0f172a" }}>
+                    {selectedTrip.priceFormatted}
+                  </span>
+                  <button
+                    type="button"
+                    class="bbc-icon-close"
+                    aria-label="Close ride details"
+                    onClick={() => setSelectedTripId(null)}
+                  >
+                    ✕
+                  </button>
                 </div>
               </div>
-              <a
-                class="bbc-btn bbc-btn-sm bbc-btn-primary"
-                href={selectedTrip.tripUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Book ↗
-              </a>
+
+              <div class="bbc-endpoints" style={{ gap: "3px" }}>
+                <div class="bbc-ep-row">
+                  <span class="bbc-ep-name">
+                    ● {selectedTrip.departure.location}
+                    {selectedTrip.departure.secondaryLocation
+                      ? `, ${selectedTrip.departure.secondaryLocation}`
+                      : ""}
+                  </span>
+                  <span class="bbc-dist-badge bbc-dist-origin">
+                    {formatDistanceKm(selectedTrip.effectivePickupKm)}
+                  </span>
+                </div>
+                {selectedTrip.pickupAddress &&
+                  selectedTrip.pickupAddress.toLowerCase() !==
+                    selectedTrip.departure.location.toLowerCase() && (
+                    <div class="bbc-loaded-address" title={selectedTrip.pickupAddress}>
+                      📍 {selectedTrip.pickupAddress}
+                    </div>
+                  )}
+
+                <div class="bbc-ep-row">
+                  <span class="bbc-ep-name">
+                    ■ {selectedTrip.arrival.location}
+                    {selectedTrip.arrival.secondaryLocation
+                      ? `, ${selectedTrip.arrival.secondaryLocation}`
+                      : ""}
+                  </span>
+                  <span class="bbc-dist-badge bbc-dist-dest">
+                    {formatDistanceKm(selectedTrip.effectiveDropoffKm)}
+                  </span>
+                </div>
+                {selectedTrip.dropoffAddress &&
+                  selectedTrip.dropoffAddress.toLowerCase() !==
+                    selectedTrip.arrival.location.toLowerCase() && (
+                    <div class="bbc-loaded-address" title={selectedTrip.dropoffAddress}>
+                      🏁 {selectedTrip.dropoffAddress}
+                    </div>
+                  )}
+              </div>
+
+              <div class="bbc-mobile-map-foot">
+                <div class="bbc-mobile-map-driver">
+                  <span>
+                    {selectedTrip.driver.name}
+                    {selectedTrip.driver.rating !== null
+                      ? ` · ★ ${selectedTrip.driver.rating.toFixed(1)}`
+                      : ""}
+                    {selectedTrip.hasVerifiedDriver ? " ✓" : ""}
+                  </span>
+                  {loadingRouteIds.has(selectedTrip.id) ? (
+                    <span class="bbc-mobile-map-route-tag">Loading route…</span>
+                  ) : routesById.has(selectedTrip.id) ? (
+                    <span class="bbc-mobile-map-route-tag is-ready">✓ Route</span>
+                  ) : null}
+                </div>
+                <div style={{ display: "flex", gap: "6px", flexShrink: 0 }}>
+                  <button
+                    type="button"
+                    class="bbc-btn bbc-btn-xs"
+                    onClick={() => {
+                      setScrollToSelectedToken((n) => n + 1);
+                      setMobileTab("list");
+                    }}
+                  >
+                    Details
+                  </button>
+                  <a
+                    class="bbc-btn bbc-btn-xs bbc-btn-primary"
+                    href={selectedTrip.tripUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Book ↗
+                  </a>
+                </div>
+              </div>
             </div>
           )}
         </section>

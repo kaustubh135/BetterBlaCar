@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { SessionHealth } from "../../core/types";
 
 interface DiagnosticsBarProps {
@@ -10,6 +10,24 @@ interface DiagnosticsBarProps {
   inIncognito?: boolean;
   onResetCircuitBreaker: () => void;
   onOpenIncognito?: () => void;
+}
+
+interface PopoverCoords {
+  top: number;
+  left: number;
+  width: number;
+  maxHeight: number;
+}
+
+function computePopoverCoords(trigger: HTMLElement): PopoverCoords {
+  const rect = trigger.getBoundingClientRect();
+  const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+  const width = Math.min(300, Math.max(220, vw - 20));
+  const left = Math.round(Math.max(10, Math.min(rect.right - width, vw - width - 10)));
+  const top = Math.round(Math.max(10, Math.min(rect.bottom + 6, Math.max(10, vh - 160))));
+  const maxHeight = Math.max(140, vh - top - 14);
+  return { top, left, width, maxHeight };
 }
 
 /**
@@ -27,6 +45,30 @@ export function DiagnosticsBar({
   onOpenIncognito,
 }: DiagnosticsBarProps) {
   const [open, setOpen] = useState(false);
+  const [coords, setCoords] = useState<PopoverCoords | null>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const sync = () => {
+      if (btnRef.current) {
+        setCoords(computePopoverCoords(btnRef.current));
+      }
+    };
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, [open]);
+
+  const handleToggle = () => {
+    setOpen((prev) => {
+      const next = !prev;
+      if (next && btnRef.current) {
+        setCoords(computePopoverCoords(btnRef.current));
+      }
+      return next;
+    });
+  };
 
   const statusTone = health.circuitBreakerTripped
     ? "bbc-dot-red"
@@ -47,18 +89,33 @@ export function DiagnosticsBar({
   return (
     <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: "6px" }}>
       <button
+        ref={btnRef}
         type="button"
         class="bbc-btn bbc-btn-sm bbc-info-btn"
         aria-expanded={open}
         title="Session & rate-limit details"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={handleToggle}
       >
         <span class={`bbc-status-dot ${statusTone}`} />
         <span>ⓘ {statusShort}</span>
       </button>
 
       {open && (
-        <div class="bbc-info-popover" role="dialog" aria-label="Session info">
+        <div
+          class="bbc-info-popover"
+          role="dialog"
+          aria-label="Session info"
+          style={
+            coords
+              ? {
+                  top: `${coords.top}px`,
+                  left: `${coords.left}px`,
+                  width: `${coords.width}px`,
+                  maxHeight: `${coords.maxHeight}px`,
+                }
+              : undefined
+          }
+        >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
             <strong style={{ fontSize: "12px", color: "#0f172a" }}>Session &amp; Activity</strong>
             <button
