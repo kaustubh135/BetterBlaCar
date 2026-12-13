@@ -325,7 +325,7 @@ export function FilterSidebar({
   }, [query, editingTarget]);
 
   const activeServerFacetCount = TIER_B_FACETS.filter((f) => filters.serverFacets[f.key]).length;
-  const moreBadgeCount = activeServerFacetCount + (filters.maxPrice !== null ? 1 : 0);
+  const moreBadgeCount = activeServerFacetCount;
 
   const openEditor = (target: "origin" | "destination") => {
     setEditingTarget((prev) => (prev === target ? null : target));
@@ -549,6 +549,45 @@ export function FilterSidebar({
           </select>
         </div>
 
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+          <label
+            htmlFor="bbc-max-price-input"
+            style={{ fontSize: "12px", fontWeight: 600, color: "#334155" }}
+          >
+            Max Price (₹)
+          </label>
+          <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+            <input
+              id="bbc-max-price-input"
+              type="number"
+              min="0"
+              step="10"
+              class="bbc-input bbc-input-sm"
+              style={{ width: "105px" }}
+              placeholder="No limit"
+              value={filters.maxPrice ?? ""}
+              onInput={(e) => {
+                e.stopPropagation();
+                const raw = (e.target as HTMLInputElement).value.trim();
+                update("maxPrice", raw === "" ? null : Number(raw));
+              }}
+              onKeyDown={(e) => e.stopPropagation()}
+              onKeyUp={(e) => e.stopPropagation()}
+              onKeyPress={(e) => e.stopPropagation()}
+            />
+            {filters.maxPrice !== null && (
+              <button
+                type="button"
+                class="bbc-btn bbc-btn-xs"
+                title="Clear max price"
+                onClick={() => update("maxPrice", null)}
+              >
+                ✕
+              </button>
+            )}
+          </div>
+        </div>
+
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           <span style={{ fontSize: "12px", fontWeight: 600, color: "#334155" }}>Ride options</span>
           <div class="bbc-chip-group">
@@ -616,24 +655,6 @@ export function FilterSidebar({
 
         {moreOpen && (
           <div class="bbc-more-body">
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <label style={{ fontSize: "12px", fontWeight: 600, color: "#334155" }}>
-                Max Price (₹)
-              </label>
-              <input
-                type="number"
-                min="0"
-                step="10"
-                class="bbc-input"
-                placeholder="No limit"
-                value={filters.maxPrice ?? ""}
-                onInput={(e) => {
-                  const raw = (e.target as HTMLInputElement).value.trim();
-                  update("maxPrice", raw === "" ? null : Number(raw));
-                }}
-              />
-            </div>
-
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <span style={{ fontSize: "11px", fontWeight: 600, color: "#475569" }}>
                 Extra BlaBlaCar options (fetches 1 request):

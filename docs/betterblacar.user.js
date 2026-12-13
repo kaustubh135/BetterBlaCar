@@ -12233,7 +12233,7 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
       return () => window.clearTimeout(timer);
     }, [query, editingTarget]);
     const activeServerFacetCount = TIER_B_FACETS.filter((f4) => filters.serverFacets[f4.key]).length;
-    const moreBadgeCount = activeServerFacetCount + (filters.maxPrice !== null ? 1 : 0);
+    const moreBadgeCount = activeServerFacetCount;
     const openEditor = (target) => {
       setEditingTarget((prev) => prev === target ? null : target);
       setSuggestions([]);
@@ -12439,6 +12439,49 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
             }
           )
         ] }),
+        /* @__PURE__ */ u3("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }, children: [
+          /* @__PURE__ */ u3(
+            "label",
+            {
+              htmlFor: "bbc-max-price-input",
+              style: { fontSize: "12px", fontWeight: 600, color: "#334155" },
+              children: "Max Price (\u20B9)"
+            }
+          ),
+          /* @__PURE__ */ u3("div", { style: { display: "flex", alignItems: "center", gap: "4px" }, children: [
+            /* @__PURE__ */ u3(
+              "input",
+              {
+                id: "bbc-max-price-input",
+                type: "number",
+                min: "0",
+                step: "10",
+                class: "bbc-input bbc-input-sm",
+                style: { width: "105px" },
+                placeholder: "No limit",
+                value: filters.maxPrice ?? "",
+                onInput: (e3) => {
+                  e3.stopPropagation();
+                  const raw = e3.target.value.trim();
+                  update("maxPrice", raw === "" ? null : Number(raw));
+                },
+                onKeyDown: (e3) => e3.stopPropagation(),
+                onKeyUp: (e3) => e3.stopPropagation(),
+                onKeyPress: (e3) => e3.stopPropagation()
+              }
+            ),
+            filters.maxPrice !== null && /* @__PURE__ */ u3(
+              "button",
+              {
+                type: "button",
+                class: "bbc-btn bbc-btn-xs",
+                title: "Clear max price",
+                onClick: () => update("maxPrice", null),
+                children: "\u2715"
+              }
+            )
+          ] })
+        ] }),
         /* @__PURE__ */ u3("div", { style: { display: "flex", flexDirection: "column", gap: "4px" }, children: [
           /* @__PURE__ */ u3("span", { style: { fontSize: "12px", fontWeight: 600, color: "#334155" }, children: "Ride options" }),
           /* @__PURE__ */ u3("div", { class: "bbc-chip-group", children: [
@@ -12511,24 +12554,6 @@ svg.leaflet-image-layer.leaflet-interactive path {\r
           }
         ),
         moreOpen && /* @__PURE__ */ u3("div", { class: "bbc-more-body", children: [
-          /* @__PURE__ */ u3("div", { style: { display: "flex", flexDirection: "column", gap: "4px" }, children: [
-            /* @__PURE__ */ u3("label", { style: { fontSize: "12px", fontWeight: 600, color: "#334155" }, children: "Max Price (\u20B9)" }),
-            /* @__PURE__ */ u3(
-              "input",
-              {
-                type: "number",
-                min: "0",
-                step: "10",
-                class: "bbc-input",
-                placeholder: "No limit",
-                value: filters.maxPrice ?? "",
-                onInput: (e3) => {
-                  const raw = e3.target.value.trim();
-                  update("maxPrice", raw === "" ? null : Number(raw));
-                }
-              }
-            )
-          ] }),
           /* @__PURE__ */ u3("div", { style: { display: "flex", flexDirection: "column", gap: "4px" }, children: [
             /* @__PURE__ */ u3("span", { style: { fontSize: "11px", fontWeight: 600, color: "#475569" }, children: "Extra BlaBlaCar options (fetches 1 request):" }),
             /* @__PURE__ */ u3("div", { class: "bbc-chip-group", children: TIER_B_FACETS.map((facet) => /* @__PURE__ */ u3(
