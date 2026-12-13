@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BetterBlaCar — Quick Setup Guide</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.55;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 16px 48px;
+      }
+      .hero {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .btn {
+        display: inline-block;
+        background: #00aff5;
+        color: #ffffff;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+        margin-right: 8px;
+        margin-bottom: 8px;
+      }
+      .btn-secondary {
+        background: #e0f2fe;
+        color: #0369a1;
+      }
+      code,
+      pre {
+        background: #f1f5f9;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+      code {
+        padding: 2px 6px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 68px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        box-sizing: border-box;
+        margin-top: 8px;
+      }
+      ol {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      .muted {
+        color: #475569;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <h1>BetterBlaCar — Quick Install</h1>
+        <p class="muted">
+          Filter <code>blablacar.in</code> rides by exact distance from both pickup and dropoff,
+          filter areas/amenities/addresses, and view BlaBlaCar's exact driving routes on a map —
+          100% client-side.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Option A: Userscript (Recommended for Mobile &amp; Desktop)</h2>
+        <p class="muted">
+          Works automatically once installed: <strong>iPhone/iPad Safari</strong> (Stay /
+          Userscripts app), <strong>Android</strong> (Firefox + Tampermonkey, Edge Canary, Quetta,
+          Lemur), and <strong>Desktop</strong> (Tampermonkey / Violentmonkey).
+        </p>
+        <a
+          class="btn"
+          href="https://raw.githubusercontent.com/kaustubh135/BetterBlaCar/main/docs/betterblacar.user.js"
+        >
+          Install Userscript (.user.js)
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js"
+        >
+          CDN Userscript Link (jsDelivr)
+        </a>
+      </div>
+
+      <div class="card">
+        <h2>Option B: Bookmarklet (Works on Stock Chrome Android &amp; Desktop)</h2>
+        <p class="muted">
+          Desktop: drag this button to your bookmarks bar. Mobile Chrome: tap <strong>Copy
+          Bookmarklet</strong> below and save it as a bookmark URL.
+        </p>
+        <div>
+          <a
+            id="bookmarklet-drag"
+            class="btn"
+            href="javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();"
+          >
+            BetterBlaCar
+          </a>
+          <button id="copy-btn" type="button" class="btn btn-secondary">
+            Copy Bookmarklet Code
+          </button>
+          <span id="copy-msg" class="muted"></span>
+        </div>
+        <textarea id="bm-code" readonly>javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();</textarea>
+        <ol>
+          <li>Open <code>https://www.blablacar.in</code> and run a normal ride search.</li>
+          <li>
+            <strong>Desktop Chrome/Edge:</strong> Click the <strong>BetterBlaCar</strong> bookmark in
+            your bookmarks bar.
+          </li>
+          <li>
+            <strong>Stock Chrome Android:</strong> Tap the browser address bar while on the
+            BlaBlaCar search results page, type <code>BetterBlaCar</code>, and tap the saved
+            bookmark (<code>★</code>) from the dropdown.
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>Option C: Full Repository &amp; Browser Extensions</h2>
+        <p class="muted">
+          Source code, build instructions for Chrome/Edge (<code>dist/extension</code>) and
+          Firefox Desktop/Android (<code>dist/firefox</code>):
+        </p>
+        <a class="btn btn-secondary" href="https://github.com/kaustubh135/BetterBlaCar">
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("copy-btn").addEventListener("click", function () {
+        var box = document.getElementById("bm-code");
+        box.select();
+        box.setSelectionRange(0, box.value.length);
+        navigator.clipboard.writeText(box.value).then(function () {
+          document.getElementById("copy-msg").textContent = "Copied!";
+        });
+      });
+    </script>
+  </body>
+</html>
