@@ -1,124 +1,124 @@
 # BetterBlaCar
 
-Filter `blablacar.in` carpool rides by exact **pickup + dropoff radius**, area, amenities, and driver street addresses, with an interactive **OpenStreetMap / Leaflet** route overlay — **100% client-side**.
+BetterBlaCar helps you find the **exact right carpool ride** on `blablacar.in` instead of scrolling through hundreds of city-wide results across Mumbai, Navi Mumbai, Thane, Pune, and Pimpri-Chinchwad.
 
-> **Suggested GitHub Repo Description:**
-> `Client-side BlaBlaCar filter & interactive route map: dual pickup/dropoff distance limits, hybrid on-route matching, area & amenity filters, plus MV3 extensions (Chrome/Edge/Firefox) & mobile userscript.`
+Pick your **exact pickup and dropoff areas**, limit distances independently on **both ends** (or set either side to `Any`), see **every driver's real route on an interactive map**, and discover **cars starting earlier that pass right by your stops**—running **100% inside your browser** with no external servers.
 
----
-
-## Why This Exists
-On `blablacar.in`, searching for a specific route like **Goregaon (Mumbai) → Kharadi (Pune)** shows metro-wide results (`Mumbai / Navi Mumbai / Thane → Pune / Pimpri-Chinchwad / Hinjawadi`). Even sorting by departure distance ignores the dropoff end (e.g., picking up in Goregaon but dropping off in Baner, 20+ km away from Kharadi).
-
-BetterBlaCar fixes this client-side right inside your browser:
-- **Dual Distance Limits (Down to 0.5 km or `Any (∞)`):** Filter rides independently from **Pickup** and **Dropoff**, with combined proximity sorting.
-- **1-Request Full Corridor Loading:** Automatically loads available corridor rides in **1** `GET /trip/search/map` request when opened (instead of 30+ paginated requests).
-- **Custom Origin/Dropoff Pins:** Pick any point directly on the map or search landmarks via OpenStreetMap Nominatim (biased to your travel corridor) with instant `< 2 ms` local re-ranking.
-- **Hybrid Two-Stage On-Route Matching:**
-  - *Stage 1 (`0` extra requests):* Flags rides within `+8 km` outer radius or `<= 15 km` forward corridor detour, prioritized by lowest detour.
-  - *Stage 2 (On-Demand):* Clicking **Check Next 8 On-Route** verifies actual BlaBlaCar road polylines via `GET /ride-route` (`1.2s` pacing, `IndexedDB`-cached) and highlights confirmed pass-through rides.
-- **Area, Amenity & Driver Address Filters:**
-  - Instant multi-select **Source Areas** (`Mumbai`, `Navi Mumbai`, `Panvel`, ...) and **Destination Areas** (`Pune`, `Pimpri-Chinchwad`, `Hinjawadi`, ...).
-  - Instant amenity & ride pills (**AC**, **Max 2 in back**, **Instant Booking**, **Verified**, **Departure Time**, **Max Price**) plus collapsible server-backed facets (**Power**, **EV**, **Pets**, **Smoking**).
-  - Driver street address text search across loaded route pins (`Route`, `Load Next 5`, or `Check Next 8 On-Route`).
-- **Interactive Route Map:** Hover tooltips show `Source → Destination`, clicking any pin scrolls straight to that card in the list, and the UI adapts seamlessly across **Desktop**, **Tablet**, and **Mobile**.
+> **Quick Install Page:** **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)**
 
 ---
 
-## Install & Use (All Methods)
+## Screenshots
 
-### 1. Bookmarklet (Stock Chrome on Android & Desktop — Zero Add-ons)
-Because `raw.githubusercontent.com` serves files as `text/plain`, the bookmarklet loads the pre-built script via **jsDelivr CDN** (`application/javascript`):
+### Desktop View (Filters + Sorted Rides + Live BlaBlaCar Route Map)
+![BetterBlaCar Desktop Filter & Route Map](docs/screenshots/desktop-cockpit.png)
 
-**Bookmarklet URL (copy as a bookmark's URL/address):**
-```javascript
-javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();
-```
-
-**How to use it:**
-1. Create a new bookmark named **`BetterBlaCar`** and paste the `javascript:(...)` snippet above as the URL *(or drag the button from [docs/index.html](https://github.com/kaustubh135/BetterBlaCar/blob/main/docs/index.html) / GitHub Pages once enabled)*.
-2. Open `https://www.blablacar.in` and run any ride search.
-3. **Desktop Chrome / Edge / Firefox:** Click the **`BetterBlaCar`** bookmark on your bookmarks bar.
-4. **Stock Chrome on Android:** While staying on the `blablacar.in/search` tab, tap the **address bar**, type `BetterBlaCar`, and tap the **`★` bookmark suggestion** in the dropdown.
-5. Click the floating **BetterBlaCar Filter & Map** button at bottom-right.
-
-> *(Optional: Enable **Settings → Pages → Deploy from branch `main` / `/docs`** in your GitHub repo to get a friendly 1-click installer page at `https://kaustubh135.github.io/BetterBlaCar/` and direct JS URL `https://kaustubh135.github.io/BetterBlaCar/betterblacar.user.js`.)*
+### Mobile View (Responsive Ride Cards & Interactive Route Map)
+| Ride List & On-Route Finder | Route Map & Quick Book |
+| :---: | :---: |
+| <img src="docs/screenshots/mobile-rides.png" alt="BetterBlaCar Mobile Rides View" width="290" /> | <img src="docs/screenshots/mobile-map.png" alt="BetterBlaCar Mobile Route Map" width="290" /> |
 
 ---
 
-### 2. Userscript (Auto-Runs on Every Search — Mobile & Desktop)
-Best for **iPhone/iPad Safari** (**Stay** or **Userscripts** app), **Android** (**Firefox + Tampermonkey**, **Edge Canary**, **Quetta**, or **Lemur Browser**), and **Desktop** (**Tampermonkey** / **Violentmonkey**).
+## What Problems Does It Solve?
 
-- **1-Tap Install URL (Raw GitHub):**
-  `https://raw.githubusercontent.com/kaustubh135/BetterBlaCar/main/docs/betterblacar.user.js`
-- **jsDelivr CDN Mirror:**
-  `https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js`
+Normally on `blablacar.in`, if you search **Goregaon (Mumbai) → Kharadi (Pune)**, BlaBlaCar returns **300+ rides** across the entire metro region (such as Panvel → Baner or Thane → Wakad), without showing distances from *your* pickup and dropoff or letting you see multiple routes easily.
 
-Open either link in a browser with a userscript manager installed and tap **Install**.
-
----
-
-### 3. Chrome / Edge / Brave Extension (MV3)
-
-```bash
-npm install
-npm run build
-```
-
-1. Open `chrome://extensions` (or `edge://extensions`).
-2. Enable **Developer mode** (top right).
-3. Click **Load unpacked** and select `dist/extension`.
-4. *(Optional privacy isolation)* Click **Details** → enable **Allow in Incognito**. On any BlaBlaCar search, click **`🕶 Incognito`** in BetterBlaCar's header to search logged out and only open chosen rides in your main profile to book.
+With BetterBlaCar:
+- **Both-Ends Distance Filter (`0.5 km` to `30 km`, or `Any`):** Filter within `5 km` of your pickup **and** `5 km` of your dropoff at the same time—or keep one side strict and the other `Any`.
+- **Tap Map or Search Any Landmark:** Click **Pin** to tap any location on the map, or **Edit** to search places like *Juinagar*, *Vashi*, or *Wakad* and re-rank every ride instantly.
+- **Filter by City/Area, Driver Address & Amenities:** Filter with one tap by area (**Mumbai**, **Navi Mumbai**, **Pune**, **Pimpri-Chinchwad**, ...), ride options (**AC**, **Max 2 in back**, **Instant Book**, **Verified**, **Power**, **EV**, **Pets**, **Smoking**, **Departure Time**, **Max Price**), or search driver street addresses once routes load.
+- **Find Cars Passing Nearby On-Route:** Cars starting earlier (e.g., *Borivali* or *Goregaon*) often drive past *Juinagar* or *Vashi* without listing them as stopovers. Use **Preview Candidates (0 req)** or **Check Next 8 On-Route** to verify exact BlaBlaCar routes passing near both of your stops.
+- **Map Sync & Clear Hover Info:** Hovering any pin shows **`From → To`** (`Source → Destination`), and clicking a pin scrolls straight to that ride in the list.
 
 ---
 
-### 4. Firefox Extension (Desktop & Firefox for Android ≥ 128)
+## How to Set It Up (Choose Your Device)
 
-```bash
-npm install
-npm run build
-```
+### Option 1: Fastest Setup — Quick Install Page (Recommended)
+Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** in your browser:
+- **On Desktop (Chrome / Edge / Firefox):** Drag the blue **BetterBlaCar** button to your bookmarks bar, then click it whenever you're on `blablacar.in/search`.
+- **On Android Chrome (no extra app needed):** Tap **Copy Bookmarklet Code** and follow the 3 steps below.
 
-- **Local temporary load (Desktop Firefox):**
-  1. Open `about:debugging#/runtime/this-firefox`.
-  2. Click **Load Temporary Add-on...** and choose `dist/firefox/manifest.json`.
-  3. On `blablacar.in`, click the Extensions toolbar icon if prompted and grant permission for `blablacar.in`.
-- **Signing for Firefox Desktop & Android (AMO):**
-  - Zip the *contents* of `dist/firefox/` (with `manifest.json` at the zip root) and submit to Mozilla Add-ons (**Unlisted** or listed) for a 1-tap signed `.xpi`. The generated `dist/firefox/manifest.json` already configures `gecko` and `gecko_android` (`>= 128.0`), `background.scripts`, and `data_collection_permissions`.
+<details>
+<summary><strong>Step-by-step for Stock Chrome on Android (Bookmarklet)</strong></summary>
 
----
+1. Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** and tap **Copy Bookmarklet Code** *(or copy the code below)*:
+   ```javascript
+   javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();
+   ```
+2. Bookmark any page in Chrome, tap **Edit**, rename it to **`BetterBlaCar`**, and paste the copied code as the **URL**.
+3. Go to `https://www.blablacar.in` and search for your ride normally.
+4. While staying on that search results tab, tap the **Chrome address bar**, type `BetterBlaCar`, and tap your **`★ BetterBlaCar`** bookmark from the dropdown.
+5. Tap the floating **BetterBlaCar Filter & Map** button in the bottom-right corner.
 
-## Privacy & Rate-Limit Safeguards
-- **100% Client-Side Processing:** Runs locally in your browser with no external backend or telemetry. OpenStreetMap/Nominatim is used only for map tiles and optional landmark lookups.
-- **Account & Anti-Bot Awareness:**
-  - When used inside a logged-in tab, requests automatically use the page's browser cookies (`credentials: "include"`).
-  - `/ride-route` fetches are user-triggered, paced at `1.2s` minimum delay, cached locally in `IndexedDB`, and guarded by an automatic **circuit breaker** that pauses immediately on any `HTTP 403` / `429` or challenge page.
-  - Use a Private / Incognito window (or the built-in **`🕶 Incognito`** button in Desktop Chrome/Edge/Firefox) if you want zero link to your signed-in account during heavy route scanning.
+</details>
 
 ---
 
-## Project Structure & Development
+### Option 2: Auto-Run on Every Search (Userscript — Phone & Desktop)
+If you want BetterBlaCar to load **automatically** every time you open `blablacar.in` (no bookmark tapping needed):
 
-- `src/core/` — Platform-agnostic geo, filtering, hybrid corridor matching, Nominatim adapter, BlaBlaCar parsers/client, and `IndexedDB` cache.
-- `src/ui/` — Responsive Preact + Leaflet Shadow DOM UI (`App`, `FilterSidebar`, `TripList`, `RouteMap`, `DiagnosticsBar`).
+1. Install a free userscript manager for your browser:
+   - **iPhone / iPad (Safari):** Install **Userscripts** or **Stay** from the App Store and enable it in *Settings → Safari → Extensions*.
+   - **Android:** Use **Firefox for Android** (with **Tampermonkey** or **Violentmonkey**), **Quetta**, **Lemur**, or **Edge Canary**.
+   - **Desktop (Chrome / Edge / Firefox):** Install **Tampermonkey** or **Violentmonkey**.
+2. Tap to install BetterBlaCar (1-tap):
+   - **GitHub Direct Install Link:** **[Install BetterBlaCar Userscript](https://raw.githubusercontent.com/kaustubh135/BetterBlaCar/main/docs/betterblacar.user.js)**
+   - **CDN Mirror (jsDelivr):** `https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js`
+3. Visit `https://www.blablacar.in`, run any search, and tap **BetterBlaCar Filter & Map**.
+
+---
+
+### Option 3: Browser Extension (Chrome, Edge, Brave, Firefox)
+
+If you want the dedicated extension popup and one-click **`🕶 Incognito`** launcher on Desktop:
+
+#### Chrome / Edge / Brave
+1. Download or clone this repository, then run `npm install && npm run build` (see Developer section below).
+2. Open `chrome://extensions` (or `edge://extensions`) and switch **Developer mode** ON.
+3. Click **Load unpacked** and select the generated **`dist/extension`** folder.
+4. *(Optional privacy tip)* Click **Details** → enable **Allow in Incognito** so you can click **`🕶 Incognito`** in BetterBlaCar's top bar to browse routes logged out and only book selected rides in your main window.
+
+#### Firefox (Desktop & Android ≥ 128)
+1. Run `npm install && npm run build`.
+2. Open `about:debugging#/runtime/this-firefox` → click **Load Temporary Add-on...** → select **`dist/firefox/manifest.json`**.
+3. If prompted on `blablacar.in`, click the Firefox Extensions icon and allow access on `blablacar.in`.
+4. To package for Firefox Desktop or Android long-term, zip the *contents* of `dist/firefox/` (with `manifest.json` at the zip root) for Mozilla Add-ons (`gecko` + `gecko_android >= 128.0` are pre-configured).
+
+---
+
+## First-Time Tips
+- **Seeing "0 matched" when choosing a specific stop?** Remember that **Pickup** and **Dropoff** limits both apply at the same time. BetterBlaCar shows how many rides match each end alone—tap **Preview Candidates (0 req)**, **Check Next 8 On-Route**, or **Widen / Show Any** to see passing cars immediately.
+- **Searching exact driver addresses:** BlaBlaCar's initial search list only shares city/area names and GPS coordinates. Exact street addresses arrive once a ride's **Route** is loaded (`Route`, `Load Next 5`, or `Check Next 8 On-Route`), and become searchable in the address boxes right away.
+- **Safe pace & cache:** Route checks run `1.2s` apart, cache locally in your browser (`IndexedDB`), and automatically pause if BlaBlaCar asks for a verification check (`403`/`429`).
+
+---
+
+## For Developers
+
+### Project Structure
+- `src/core/` — Platform-agnostic geo math (`geo.ts`), dual-radius & hybrid corridor filtering (`filters.ts`), OpenStreetMap Nominatim geocoder (`adapters/nominatim.ts`), BlaBlaCar parsers/API client (`adapters/`), and `IndexedDB` cache (`cache/route-cache.ts`).
+- `src/ui/` — Responsive Preact + Leaflet Shadow DOM UI (`App.tsx`, `FilterSidebar.tsx`, `TripList.tsx`, `RouteMap.tsx`, `DiagnosticsBar.tsx`).
 - `src/platforms/`
-  - `shared/` — Cross-platform runtime hook (`page-runtime.ts`) and overlay controller (`overlay-controller.ts`).
-  - `extension/` — MV3 Chrome/Edge/Firefox adapters (`page-hook.ts`, `content.ts`, `background.ts`, `popup.ts`).
-  - `userscript/` — `@run-at document-start` / `@grant none` userscript entry (`index.ts`).
+  - `shared/` — Cross-platform fetch/navigation hooks (`page-runtime.ts`) and Shadow DOM mount controller (`overlay-controller.ts`).
+  - `extension/` — MV3 scripts for Chrome, Edge, and Firefox (`page-hook.ts`, `content.ts`, `background.ts`, `popup.ts`).
+  - `userscript/` — `@run-at document-start` / `@grant none` entrypoint (`index.ts`).
 - `src/tests/` — Vitest unit test suite.
-- `docs/` — Pre-built `betterblacar.user.js` + bookmarklet helper page (`index.html`).
+- `docs/` — GitHub Pages setup site (`index.html`), screenshots (`screenshots/`), and CDN/raw userscript (`betterblacar.user.js`).
 
+### Local Setup & Build Commands
 ```bash
 npm install
 npm run typecheck
 npm test
 npm run build
 ```
+`npm run build` outputs Chrome/Edge MV3 (`dist/extension`), Firefox Desktop/Android MV3 (`dist/firefox`), and the cross-browser userscript (`dist/userscript/betterblacar.user.js`, synced to `docs/betterblacar.user.js`).
 
 ---
 
 ## Disclaimer, Privacy & License
-- **Independent / Unofficial Project:** BetterBlaCar is an independent open-source helper created for personal convenience. It is **not** affiliated with, endorsed by, or sponsored by BlaBlaCar (Comuto SA). Use responsibly in accordance with BlaBlaCar's Terms & Conditions.
-- **Privacy Policy:** See [PRIVACY.md](PRIVACY.md) (`0` tracking, `0` developer servers; routes cached locally in browser `IndexedDB`; maps and place lookups powered by OpenStreetMap contributors & Nominatim).
+- **Independent / Unofficial Helper:** BetterBlaCar is an independent open-source project for personal convenience and is **not** affiliated with, endorsed by, or sponsored by BlaBlaCar (Comuto SA). Please use responsibly in accordance with BlaBlaCar's Terms & Conditions.
+- **Privacy Policy:** See [PRIVACY.md](PRIVACY.md) (no developer servers, telemetry, or tracking; map tiles & place lookups use OpenStreetMap contributors & Nominatim).
 - **License:** [MIT](LICENSE)
-
