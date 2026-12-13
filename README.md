@@ -8,28 +8,39 @@ Pick your **exact pickup and dropoff areas**, limit distances independently on *
 
 ---
 
-## Screenshots
+## Screenshots (Desktop vs. Mobile)
 
-### Desktop View (Filters + Sorted Rides + Live BlaBlaCar Route Map)
+### Desktop View (`1280×800` — Filters + Area/Amenities + Live Highway Route)
 ![BetterBlaCar Desktop Filter & Route Map](docs/screenshots/desktop-cockpit.png)
 
-### Mobile View (Responsive Ride Cards & Interactive Route Map)
-| Ride List & On-Route Finder | Route Map & Quick Book |
-| :---: | :---: |
-| <img src="docs/screenshots/mobile-rides.png" alt="BetterBlaCar Mobile Rides View" width="290" /> | <img src="docs/screenshots/mobile-map.png" alt="BetterBlaCar Mobile Route Map" width="290" /> |
+### Mobile View (3-Tab Phone Layout — Stops/Distance Filters, Rides & On-Route Card, Map Endpoint Details)
+| Filters Tab (`Your Stops & Radius`) | Rides Tab (`Cards & On-Route`) | Map Tab (`Source & Destination`) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/mobile-filters.png" alt="BetterBlaCar Mobile Filters View" width="240" /> | <img src="docs/screenshots/mobile-rides.png" alt="BetterBlaCar Mobile Rides View" width="240" /> | <img src="docs/screenshots/mobile-map.png" alt="BetterBlaCar Mobile Map Detail View" width="240" /> |
 
 ---
 
-## What Problems Does It Solve?
+## Quick Start (60 Seconds)
 
-Normally on `blablacar.in`, if you search **Goregaon (Mumbai) → Kharadi (Pune)**, BlaBlaCar returns **300+ rides** across the entire metro region (such as Panvel → Baner or Thane → Wakad), without showing distances from *your* pickup and dropoff or letting you see multiple routes easily.
+1. **Search normally on `blablacar.in`** (e.g., *Goregaon → Kharadi*, date, seats).
+2. **Open BetterBlaCar** — tap the floating blue **BetterBlaCar Filter & Map** button at the bottom-right *(on Android Chrome, type `BetterBlaCar` in the address bar and tap your `★` bookmark first)*. All available rides load automatically in 1 request.
+3. **Lock onto your exact area** — use **`📍 Pin`** or **`🔍 Edit`** to set your pickup/dropoff stops, adjust the **`Distance Limits`**, and tap **`Source / Destination Area`** chips or **`❄️ AC`** / **`🪑 Max 2 back`**.
+4. **Inspect routes & book** — tap any pin on the map or **`Route`** on a card to draw BlaBlaCar's real driving path and exact street addresses, then tap **`Book ↗`** to continue on BlaBlaCar.
 
-With BetterBlaCar:
-- **Both-Ends Distance Filter (`0.5 km` to `30 km`, or `Any`):** Filter within `5 km` of your pickup **and** `5 km` of your dropoff at the same time—or keep one side strict and the other `Any`.
-- **Tap Map or Search Any Landmark:** Click **Pin** to tap any location on the map, or **Edit** to search places like *Juinagar*, *Vashi*, or *Wakad* and re-rank every ride instantly.
-- **Filter by City/Area, Driver Address & Amenities:** Filter with one tap by area (**Mumbai**, **Navi Mumbai**, **Pune**, **Pimpri-Chinchwad**, ...), ride options (**AC**, **Max 2 in back**, **Instant Book**, **Verified**, **Power**, **EV**, **Pets**, **Smoking**, **Departure Time**, **Max Price**), or search driver street addresses once routes load.
-- **Find Cars Passing Nearby On-Route:** Cars starting earlier (e.g., *Borivali* or *Goregaon*) often drive past *Juinagar* or *Vashi* without listing them as stopovers. Use **Preview Candidates (0 req)** or **Check Next 8 On-Route** to verify exact BlaBlaCar routes passing near both of your stops.
-- **Map Sync & Clear Hover Info:** Hovering any pin shows **`From → To`** (`Source → Destination`), and clicking a pin scrolls straight to that ride in the list.
+---
+
+## What Each Field Does
+
+| Control / Field | What It Is | What It Does |
+| :--- | :--- | :--- |
+| **Top Bar (`ⓘ Guest` / `🕶 Incognito` / `↻` / `Back`)** | Session status & header actions | **`ⓘ`** opens activity counts (local 6h cache, requests) and shows if you are browsing logged out (**Guest**) or **Signed in**. **`🕶 Incognito`** *(Desktop extension)* opens the search in a Private window so heavy browsing stays off your account. **`↻`** reloads rides; **`Back to BlaBlaCar`** closes the overlay. |
+| **Your Stops (`📍 Pin`, `🔍 Edit`, `Reset`)** | Exact pickup & dropoff points | **`📍 Pin`** lets you tap any spot on the map as your pickup or dropoff. **`🔍 Edit`** searches any suburb or landmark (e.g., *Juinagar*, *Wakad*). **`Reset`** restores BlaBlaCar's original search points. |
+| **Distance Limits (`0.5–30 km`, `≤ 2 / ≤ 5 / ≤ 10 / Any`)** | Both-ends straight-line radius | Keeps only rides within your limit from Pickup **and** Dropoff at the same time. Drag past `30 km` (or tap **`Any`**) to allow unlimited distance on either side. |
+| **Filter by Area & Address (`Source/Destination Areas`, text box, `Load Next 5`)** | Multi-select neighborhoods & street search | Tap chips (e.g., **Mumbai**, **Navi Mumbai**, **Hinjawadi**) to filter by city/area. Type road/landmark text to match driver street addresses *(loaded after fetching routes; click **`Load Next 5`** for the top 5 visible rides)*. |
+| **Sort by, Ride options & Departure time** | Instant client-side filters | Sort by **Closest to both stops**, pickup/dropoff distance, worst end, departure time, or price. One-tap filters for **`❄️ AC`**, **`🪑 Max 2 back`**, **`⚡ Instant Book`**, **`✓ Verified`**, and time windows (`< 6am`, `6–12`, `12–6pm`, `6pm+`). |
+| **More Filters (`Max Price`, `🔌 Power`, `🔋 EV`, `🐾 Pets`, `🚬 Smoking`)** | Budget cap & extra car options | Collapsible drawer. Setting **Max Price** filters locally; toggling **`🔌 Power`**, **`🔋 EV`**, **`🐾 Pets`**, or **`🚬 Smoking`** fetches matching BlaBlaCar results in 1 cached request. |
+| **On-Route Finder (`Check Next 8 On-Route`, `Preview Candidates (0 req)`, `Route`)** | Highway pass-through finder | Finds cars starting further away (e.g., *Borivali* or *Panvel*) that drive past your stops. **`Preview Candidates (0 req)`** lists likely matches offline with **0 requests**; **`Check Next 8 On-Route`** (or **`Route`** per card) fetches exact BlaBlaCar routes (`1.2s` safe delay) and shows cars passing near pickup before dropoff. |
+| **Interactive Map (`●` green, `■` blue, red line, `Fit Route Bounds`)** | Live route & endpoint map | Green = Pickup, Blue = Dropoff, Red = selected driver's BlaBlaCar highway route. Hover pins on Desktop for `From → To`; tap any dot on Mobile/Desktop to view **Source**, **Destination**, distances, and **`Book ↗`**. |
 
 ---
 

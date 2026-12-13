@@ -13,7 +13,7 @@
         line-height: 1.55;
       }
       .wrap {
-        max-width: 760px;
+        max-width: 860px;
         margin: 0 auto;
         padding: 28px 16px 48px;
       }
@@ -112,22 +112,179 @@
           color: #ffffff;
         }
       }
+      .shot-tabs {
+        display: flex;
+        gap: 8px;
+        margin: 12px 0 10px;
+      }
+      .shot-tab {
+        border: 1px solid #cbd5e1;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .shot-tab.active {
+        background: #00aff5;
+        border-color: #00aff5;
+        color: #ffffff;
+      }
+      .mobile-shot-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .shot-frame {
+        margin: 0;
+        text-align: center;
+      }
+      .shot-frame img {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        display: block;
+      }
+      .shot-cap {
+        margin-top: 5px;
+        font-size: 12px;
+        color: #475569;
+        font-weight: 600;
+      }
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .field-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .field-item strong {
+        display: block;
+        color: #0f172a;
+        margin-bottom: 3px;
+      }
+      @media (max-width: 680px) {
+        .mobile-shot-grid {
+          grid-template-columns: 1fr;
+          max-width: 300px;
+          margin: 0 auto;
+        }
+        .field-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <div class="hero">
-        <h1>BetterBlaCar — Quick Install</h1>
+        <h1>BetterBlaCar — Install &amp; Quick Start</h1>
         <p class="muted">
           Filter <code>blablacar.in</code> rides by exact distance from both pickup and dropoff,
           filter areas/amenities/addresses, and view BlaBlaCar's exact driving routes on a map —
           100% client-side.
         </p>
-        <img
-          src="./screenshots/desktop-cockpit.png"
-          alt="BetterBlaCar filter and route map preview"
-          style="width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; margin-top: 8px"
-        />
+        <div class="shot-tabs">
+          <button type="button" class="shot-tab active" data-shot="desktop">
+            Desktop View
+          </button>
+          <button type="button" class="shot-tab" data-shot="mobile">
+            Mobile View (3 Screens)
+          </button>
+        </div>
+        <div id="shot-desktop">
+          <figure class="shot-frame">
+            <img
+              src="./screenshots/desktop-cockpit.png"
+              alt="BetterBlaCar desktop 3-pane filter, ride cards, and route map"
+            />
+            <figcaption class="shot-cap">
+              3-pane Desktop cockpit — Area chips + AC filter + highlighted BlaBlaCar route
+            </figcaption>
+          </figure>
+        </div>
+        <div id="shot-mobile" style="display: none">
+          <div class="mobile-shot-grid">
+            <figure class="shot-frame">
+              <img
+                src="./screenshots/mobile-filters.png"
+                alt="Mobile Filters tab with Your Stops and Distance sliders"
+              />
+              <figcaption class="shot-cap">1. Filters (Stops &amp; Radius)</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img
+                src="./screenshots/mobile-rides.png"
+                alt="Mobile Rides tab with cards and On-Route finder"
+              />
+              <figcaption class="shot-cap">2. Rides &amp; On-Route Check</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img
+                src="./screenshots/mobile-map.png"
+                alt="Mobile Map tab with tapped ride Source, Destination, and Book button"
+              />
+              <figcaption class="shot-cap">3. Map Tap (Stops &amp; Book)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Quick Start &amp; What Each Field Does</h2>
+        <ol style="margin-bottom: 12px">
+          <li>Search normally on <code>blablacar.in</code> (e.g., <em>Mumbai → Pune</em>, date, seats).</li>
+          <li>
+            Tap the floating <strong>BetterBlaCar Filter &amp; Map</strong> button at bottom-right
+            (all rides load in 1 clean request).
+          </li>
+          <li>
+            Refine stops, pickup/dropoff radius, areas, or ride options, then tap a map dot or
+            <strong>Route</strong> to inspect the highway path and click <strong>Book ↗</strong>.
+          </li>
+        </ol>
+        <div class="field-grid">
+          <div class="field-item">
+            <strong>Your Stops (<code>📍 Pin</code> / <code>🔍 Edit</code> / <code>Reset</code>)</strong>
+            Tap <strong>Pin</strong> to drop an exact pickup/dropoff dot on the map, or
+            <strong>Edit</strong> to search any landmark/suburb (like <em>Juinagar</em>).
+          </div>
+          <div class="field-item">
+            <strong>Distance Limits (<code>0.5–30 km</code> / <code>Any</code>)</strong>
+            Caps straight-line distance on <strong>both</strong> pickup and dropoff ends. Set either
+            slider to <strong>Any</strong> to allow unlimited distance on that side.
+          </div>
+          <div class="field-item">
+            <strong>Area Chips &amp; Address Box (<code>Load Next 5</code>)</strong>
+            Filter start/end neighborhoods (<em>Mumbai</em>, <em>Navi Mumbai</em>, <em>Wakad</em>).
+            Exact street addresses populate once routes load (via <strong>Route</strong> or
+            <strong>Load Next 5</strong>).
+          </div>
+          <div class="field-item">
+            <strong>Sort, Ride Options &amp; Departure Time</strong>
+            Sort by closeness, time, or price. Instant toggles for <code>❄️ AC</code>,
+            <code>🪑 Max 2 back</code>, <code>⚡ Instant Book</code>, <code>✓ Verified</code>, and
+            departure window.
+          </div>
+          <div class="field-item">
+            <strong>More Filters (<code>Max Price</code>, <code>Power</code>, <code>EV</code>, <code>Pets</code>)</strong>
+            Cap ticket price in ₹ or enable extra BlaBlaCar options (syncs in 1 cached request).
+          </div>
+          <div class="field-item">
+            <strong>On-Route Finder &amp; Header <code>ⓘ</code></strong>
+            <strong>Check Next 8 On-Route</strong> checks real driving paths at a safe <code>1.2s</code>
+            pace for cars passing nearby mid-route. <code>ⓘ</code> shows session status (<em>Guest</em>
+            vs <em>Signed in</em>) and cached route counts.
+          </div>
+        </div>
       </div>
 
       <div class="card">
@@ -266,6 +423,22 @@
         e.preventDefault();
         copyBookmarklet(true);
       });
+
+      var shotTabs = document.querySelectorAll(".shot-tab");
+      for (var i = 0; i < shotTabs.length; i++) {
+        shotTabs[i].addEventListener("click", function () {
+          var target = this.getAttribute("data-shot");
+          for (var j = 0; j < shotTabs.length; j++) {
+            shotTabs[j].classList.toggle("active", shotTabs[j].getAttribute("data-shot") === target);
+          }
+          document.getElementById("shot-desktop").style.display = target === "desktop" ? "" : "none";
+          document.getElementById("shot-mobile").style.display = target === "mobile" ? "" : "none";
+        });
+      }
+      if (window.innerWidth <= 680) {
+        var mobileBtn = document.querySelector('.shot-tab[data-shot="mobile"]');
+        if (mobileBtn) mobileBtn.click();
+      }
     </script>
   </body>
 </html>
