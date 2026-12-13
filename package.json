@@ -2,6 +2,7 @@
   "name": "betterblacar",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Client-side, scalable BlaBlaCar route visualization and dual-radius proximity filter (Chrome/Edge MV3 Extension + portable core).",
   "type": "module",
   "scripts": {

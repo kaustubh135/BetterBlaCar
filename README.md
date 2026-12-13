@@ -114,3 +114,11 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+---
+
+## Disclaimer, Privacy & License
+- **Independent / Unofficial Project:** BetterBlaCar is an independent open-source helper created for personal convenience. It is **not** affiliated with, endorsed by, or sponsored by BlaBlaCar (Comuto SA). Use responsibly in accordance with BlaBlaCar's Terms & Conditions.
+- **Privacy Policy:** See [PRIVACY.md](PRIVACY.md) (`0` tracking, `0` developer servers; routes cached locally in browser `IndexedDB`; maps and place lookups powered by OpenStreetMap contributors & Nominatim).
+- **License:** [MIT](LICENSE)
+
