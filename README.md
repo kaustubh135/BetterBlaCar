@@ -43,7 +43,7 @@ Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.
 <details>
 <summary><strong>Step-by-step for Stock Chrome on Android (Bookmarklet)</strong></summary>
 
-1. Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** and tap **Copy Bookmarklet Code** *(or copy the code below)*:
+1. Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** and tap **Copy Code for Bookmark** *(or copy the code below)*:
    ```javascript
    javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();
    ```

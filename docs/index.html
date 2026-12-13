@@ -90,6 +90,28 @@
         color: #475569;
         font-size: 14px;
       }
+      .copy-banner {
+        display: none;
+        margin-top: 8px;
+        padding: 9px 11px;
+        border-radius: 8px;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+        font-size: 13px;
+      }
+      .copy-banner.show {
+        display: block;
+      }
+      @media (pointer: coarse), (max-width: 767px) {
+        #bookmarklet-drag {
+          display: none;
+        }
+        #copy-btn {
+          background: #00aff5;
+          color: #ffffff;
+        }
+      }
     </style>
   </head>
   <body>
@@ -132,8 +154,10 @@
       <div class="card">
         <h2>Option B: Bookmarklet (Works on Stock Chrome Android &amp; Desktop)</h2>
         <p class="muted">
-          Desktop: drag the blue button below to your bookmarks bar. Mobile Chrome: tap <strong>Copy
-          Bookmarklet Code</strong> and paste it inside a saved bookmark's <strong>URL</strong> field.
+          <strong>Desktop:</strong> drag the blue button directly to your bookmarks bar.<br />
+          <strong>Android Chrome:</strong> Chrome does not allow websites to create bookmarks directly
+          for security — tap <strong>Copy Code for Bookmark</strong>, then save it as a bookmark URL
+          once.
         </p>
         <p
           style="
@@ -156,18 +180,18 @@
             class="btn"
             href="javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();"
           >
-            BetterBlaCar
+            ★ BetterBlaCar (Drag to Bookmarks Bar)
           </a>
           <button id="copy-btn" type="button" class="btn btn-secondary">
-            Copy Bookmarklet Code
+            Copy Code for Bookmark
           </button>
-          <span id="copy-msg" class="muted"></span>
         </div>
+        <div id="copy-banner" class="copy-banner" role="status" aria-live="polite"></div>
         <textarea id="bm-code" readonly>javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();</textarea>
         <ol>
-          <li>Tap <strong>Copy Bookmarklet Code</strong> above.</li>
+          <li>Tap <strong>Copy Code for Bookmark</strong> above.</li>
           <li>
-            <strong>Create the bookmark (Mobile Chrome):</strong> Tap Chrome's <code>⋮</code> menu →
+            <strong>Save bookmark (Android Chrome):</strong> Tap Chrome's <code>⋮</code> menu →
             <code>☆</code> (Bookmark this page) → tap <strong>Edit</strong> at the bottom → rename it
             to <code>BetterBlaCar</code> → replace the <strong>URL</strong> box with the copied code
             and save.
@@ -177,7 +201,7 @@
             <strong>Desktop Chrome/Edge:</strong> Click <strong>BetterBlaCar</strong> in your
             bookmarks bar.<br />
             <strong>Stock Chrome Android:</strong> Tap Chrome's address bar while staying on the
-            search results tab, type <code>BetterBlaCar</code>, and tap the saved bookmark
+            search results tab, type <code>BetterBlaCar</code>, and tap your saved bookmark
             (<code>★ BetterBlaCar</code>) from the dropdown.
           </li>
         </ol>
@@ -206,13 +230,41 @@
     </div>
 
     <script>
-      document.getElementById("copy-btn").addEventListener("click", function () {
+      function showCopyFeedback(fromDragClick) {
+        var banner = document.getElementById("copy-banner");
+        banner.innerHTML = fromDragClick
+          ? "<strong>Code copied!</strong> Drag the blue button to your Bookmarks Bar on Desktop — or on mobile, tap <strong>⋮ → ☆ → Edit</strong> and paste into the bookmark's <strong>URL</strong> field."
+          : "<strong>Copied bookmarklet code!</strong> Now tap Chrome's <strong>⋮ → ☆</strong> → <strong>Edit</strong>, rename to <code>BetterBlaCar</code>, and paste into the <strong>URL</strong> field (do not paste in the search bar).";
+        banner.classList.add("show");
+      }
+
+      function copyBookmarklet(fromDragClick) {
         var box = document.getElementById("bm-code");
         box.select();
         box.setSelectionRange(0, box.value.length);
-        navigator.clipboard.writeText(box.value).then(function () {
-          document.getElementById("copy-msg").textContent = "Copied!";
-        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(box.value)
+            .then(function () {
+              showCopyFeedback(fromDragClick);
+            })
+            .catch(function () {
+              document.execCommand("copy");
+              showCopyFeedback(fromDragClick);
+            });
+        } else {
+          document.execCommand("copy");
+          showCopyFeedback(fromDragClick);
+        }
+      }
+
+      document.getElementById("copy-btn").addEventListener("click", function () {
+        copyBookmarklet(false);
+      });
+
+      document.getElementById("bookmarklet-drag").addEventListener("click", function (e) {
+        e.preventDefault();
+        copyBookmarklet(true);
       });
     </script>
   </body>
