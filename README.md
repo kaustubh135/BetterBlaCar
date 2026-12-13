@@ -45,7 +45,7 @@ Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.
 
 1. Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** and tap **Copy Code for Bookmark** *(or copy the code below)*:
    ```javascript
-   javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js';document.head.appendChild(s);})();
+   javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js?v='+Math.floor(Date.now()/300000);document.head.appendChild(s);})();
    ```
 2. **Important:** Do **not** paste this code directly into Chrome's address bar — Chrome treats pasted `javascript:...` code as a Google Search. Instead, save it inside a **Bookmark**:
    - Tap Chrome's **`⋮` menu → `☆` (Bookmark this page)** → tap **Edit** at the bottom.
