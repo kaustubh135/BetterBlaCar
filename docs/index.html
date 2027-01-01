@@ -3,63 +3,133 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BetterBlaCar — Quick Setup Guide</title>
+    <title>BetterBlaCar — Android App, Extensions &amp; Quick Setup</title>
     <style>
+      :root {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --muted: #f2efe9;
+        --ink: #141413;
+        --ink-2: #57534e;
+        --ink-3: #8c877f;
+        --line: #e6e1d7;
+        --pickup: #0f7650;
+        --pickup-soft: #e6f4ed;
+        --dropoff: #3346b0;
+        --route: #d9482b;
+        --route-soft: #fbece8;
+      }
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-        background: #f8fafc;
-        color: #0f172a;
+        font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
         line-height: 1.55;
       }
       .wrap {
-        max-width: 860px;
+        max-width: 980px;
         margin: 0 auto;
-        padding: 28px 16px 48px;
+        padding: 26px 16px 52px;
       }
-      .hero {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 22px;
-        margin-bottom: 18px;
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .mark {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--ink);
+        color: var(--bg);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 13px;
+        letter-spacing: -0.02em;
+      }
+      .mark-dot {
+        position: absolute;
+        right: 4px;
+        bottom: 4px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--route);
+      }
+      .hero,
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 3px 14px rgba(20, 20, 19, 0.04);
       }
       h1 {
-        margin: 0 0 8px;
-        font-size: 24px;
+        margin: 0 0 6px;
+        font-size: 26px;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
       }
       h2 {
         margin: 0 0 10px;
         font-size: 18px;
+        letter-spacing: -0.015em;
       }
-      .card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        padding: 18px;
-        margin-bottom: 14px;
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--pickup);
+        background: var(--pickup-soft);
+        border: 1px solid #c2e5d4;
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0 4px;
       }
       .btn {
-        display: inline-block;
-        background: #00aff5;
-        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: var(--ink);
+        color: var(--bg);
         font-weight: 700;
         text-decoration: none;
         padding: 10px 16px;
-        border-radius: 8px;
-        border: none;
+        border-radius: 11px;
+        border: 1px solid var(--ink);
         font-size: 14px;
         cursor: pointer;
-        margin-right: 8px;
-        margin-bottom: 8px;
+      }
+      .btn-accent {
+        background: var(--route);
+        border-color: var(--route);
+        color: #ffffff;
       }
       .btn-secondary {
-        background: #e0f2fe;
-        color: #0369a1;
+        background: var(--muted);
+        border-color: var(--line);
+        color: var(--ink);
       }
       code,
       pre {
-        background: #f1f5f9;
+        background: var(--muted);
         border-radius: 6px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 12px;
@@ -71,12 +141,12 @@
         width: 100%;
         min-height: 68px;
         padding: 10px;
-        border-radius: 8px;
-        border: 1px solid #cbd5e1;
-        background: #f8fafc;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 12px;
-        box-sizing: border-box;
         margin-top: 8px;
       }
       ol {
@@ -87,17 +157,26 @@
         margin-bottom: 6px;
       }
       .muted {
-        color: #475569;
+        color: var(--ink-2);
         font-size: 14px;
+      }
+      .note-warn {
+        background: #fef6df;
+        border: 1px solid #ecd69c;
+        color: #713f12;
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 13px;
+        margin: 10px 0 12px;
       }
       .copy-banner {
         display: none;
         margin-top: 8px;
         padding: 9px 11px;
-        border-radius: 8px;
-        background: #ecfdf5;
-        border: 1px solid #a7f3d0;
-        color: #065f46;
+        border-radius: 10px;
+        background: var(--pickup-soft);
+        border: 1px solid #c2e5d4;
+        color: var(--pickup);
         font-size: 13px;
       }
       .copy-banner.show {
@@ -107,34 +186,31 @@
         #bookmarklet-drag {
           display: none;
         }
-        #copy-btn {
-          background: #00aff5;
-          color: #ffffff;
-        }
       }
       .shot-tabs {
         display: flex;
+        flex-wrap: wrap;
         gap: 8px;
-        margin: 12px 0 10px;
+        margin: 16px 0 12px;
       }
       .shot-tab {
-        border: 1px solid #cbd5e1;
-        background: #f1f5f9;
-        color: #334155;
+        border: 1px solid var(--line);
+        background: var(--muted);
+        color: var(--ink-2);
         font-weight: 700;
         font-size: 13px;
-        padding: 6px 12px;
-        border-radius: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
         cursor: pointer;
       }
       .shot-tab.active {
-        background: #00aff5;
-        border-color: #00aff5;
-        color: #ffffff;
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
       }
-      .mobile-shot-grid {
+      .android-shot-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 10px;
       }
       .shot-frame {
@@ -143,15 +219,16 @@
       }
       .shot-frame img {
         width: 100%;
-        border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        border: 1px solid var(--line);
         display: block;
+        background: #fff;
       }
       .shot-cap {
-        margin-top: 5px;
-        font-size: 12px;
-        color: #475569;
-        font-weight: 600;
+        margin-top: 6px;
+        font-size: 11.5px;
+        color: var(--ink-2);
+        font-weight: 700;
       }
       .field-grid {
         display: grid;
@@ -160,22 +237,26 @@
         margin-top: 10px;
       }
       .field-item {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        padding: 10px 12px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 11px 13px;
         font-size: 13px;
+        color: var(--ink-2);
       }
       .field-item strong {
         display: block;
-        color: #0f172a;
+        color: var(--ink);
         margin-bottom: 3px;
       }
-      @media (max-width: 680px) {
-        .mobile-shot-grid {
-          grid-template-columns: 1fr;
-          max-width: 300px;
-          margin: 0 auto;
+      @media (max-width: 860px) {
+        .android-shot-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .android-shot-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .field-grid {
           grid-template-columns: 1fr;
@@ -186,199 +267,240 @@
   <body>
     <div class="wrap">
       <div class="hero">
-        <h1>BetterBlaCar — Install &amp; Quick Start</h1>
-        <p class="muted">
+        <div class="brand">
+          <div class="mark">BB<span class="mark-dot"></span></div>
+          <span class="badge" style="margin: 0">Isolated Guest Mode · v0.1.0-beta.1</span>
+        </div>
+        <h1>BetterBlaCar — Android App &amp; Extensions</h1>
+        <p class="muted" style="margin: 6px 0 0">
           Filter <code>blablacar.in</code> rides by exact distance from both pickup and dropoff,
-          filter areas/amenities/addresses, and view BlaBlaCar's exact driving routes on a map —
-          100% client-side.
+          view each driver&rsquo;s real road route on an interactive map, check optional car details,
+          and find cars passing near your stops along the way — zero login required.
         </p>
+
+        <div class="cta-row">
+          <a
+            class="btn btn-accent"
+            href="https://github.com/kaustubh135/BetterBlaCar/releases/download/v0.1.0-beta.1/BetterBlaCar-v0.1.0-beta.1.apk"
+          >
+            Download Android Beta APK (v0.1.0-beta.1)
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/kaustubh135/BetterBlaCar/releases"
+          >
+            All Releases
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/kaustubh135/BetterBlaCar">
+            GitHub Repo
+          </a>
+        </div>
+
         <div class="shot-tabs">
-          <button type="button" class="shot-tab active" data-shot="desktop">
-            Desktop View
+          <button type="button" class="shot-tab active" data-shot="android">
+            Android App (5 Screens)
           </button>
-          <button type="button" class="shot-tab" data-shot="mobile">
-            Mobile View (3 Screens)
+          <button type="button" class="shot-tab" data-shot="desktop">
+            Desktop Extension
           </button>
         </div>
-        <div id="shot-desktop">
+
+        <div id="shot-android">
+          <div class="android-shot-grid">
+            <figure class="shot-frame">
+              <img
+                src="./screenshots/android-home.png"
+                alt="BetterBlaCar Android Search Home with floating labels, saved stops, and recent searches"
+              />
+              <figcaption class="shot-cap">1. Search Home</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img
+                src="./screenshots/android-results.png"
+                alt="BetterBlaCar Android results screen with live map, Fit button, icon badges, car model, and driver note"
+              />
+              <figcaption class="shot-cap">2. Results &amp; Car Info</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img
+                src="./screenshots/android-map.png"
+                alt="BetterBlaCar Android expanded fullscreen route map with floating detail card"
+              />
+              <figcaption class="shot-cap">3. Fullscreen Map</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img
+                src="./screenshots/android-onroute.png"
+                alt="BetterBlaCar Android Check on-route rides sheet with All rides, Your list, and Not in list selector"
+              />
+              <figcaption class="shot-cap">4. Route Checker</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img
+                src="./screenshots/android-time.png"
+                alt="BetterBlaCar Android custom departure time range picker with dual-thumb slider"
+              />
+              <figcaption class="shot-cap">5. Time Range Filter</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div id="shot-desktop" style="display: none">
           <figure class="shot-frame">
             <img
               src="./screenshots/desktop-cockpit.png"
               alt="BetterBlaCar desktop 3-pane filter, ride cards, and route map"
             />
             <figcaption class="shot-cap">
-              3-pane Desktop cockpit — Area chips + AC filter + highlighted BlaBlaCar route
+              3-pane Desktop extension — Area chips, comfort filters, and highlighted BlaBlaCar route
             </figcaption>
           </figure>
         </div>
-        <div id="shot-mobile" style="display: none">
-          <div class="mobile-shot-grid">
-            <figure class="shot-frame">
-              <img
-                src="./screenshots/mobile-filters.png"
-                alt="Mobile Filters tab with Your Stops and Distance sliders"
-              />
-              <figcaption class="shot-cap">1. Filters (Stops &amp; Radius)</figcaption>
-            </figure>
-            <figure class="shot-frame">
-              <img
-                src="./screenshots/mobile-rides.png"
-                alt="Mobile Rides tab with cards and On-Route finder"
-              />
-              <figcaption class="shot-cap">2. Rides &amp; On-Route Check</figcaption>
-            </figure>
-            <figure class="shot-frame">
-              <img
-                src="./screenshots/mobile-map.png"
-                alt="Mobile Map tab with tapped ride Source, Destination, and Book button"
-              />
-              <figcaption class="shot-cap">3. Map Tap (Stops &amp; Book)</figcaption>
-            </figure>
-          </div>
-        </div>
+      </div>
+
+      <div class="card">
+        <h2>Option 1: Android App (Recommended)</h2>
+        <p class="muted" style="margin: 0 0 10px">
+          Standalone sideloadable APK built automatically with GitHub Actions. Runs in an isolated
+          guest WebView — no login needed. Tapping <strong>Book ↗</strong> opens the official
+          BlaBlaCar app or browser.
+        </p>
+        <ol>
+          <li>
+            Tap
+            <a
+              href="https://github.com/kaustubh135/BetterBlaCar/releases/download/v0.1.0-beta.1/BetterBlaCar-v0.1.0-beta.1.apk"
+              ><strong>Download Android Beta APK</strong></a
+            >
+            and open the file on your phone.
+          </li>
+          <li>Allow installing from your browser/files app if Android prompts.</li>
+          <li>
+            Enter your exact <strong>Pickup</strong> and <strong>Dropoff</strong> stops, date, and
+            seats — or share any <code>blablacar.in/search?...</code> link directly to BetterBlaCar.
+          </li>
+        </ol>
       </div>
 
       <div class="card">
         <h2>Quick Start &amp; What Each Field Does</h2>
-        <ol style="margin-bottom: 12px">
-          <li>Search normally on <code>blablacar.in</code> (e.g., <em>Mumbai → Pune</em>, date, seats).</li>
-          <li>
-            Tap the floating <strong>BetterBlaCar Filter &amp; Map</strong> button at bottom-right
-            (all rides load in 1 clean request).
-          </li>
-          <li>
-            Refine stops, pickup/dropoff radius, areas, or ride options, then tap a map dot or
-            <strong>Route</strong> to inspect the highway path and click <strong>Book ↗</strong>.
-          </li>
-        </ol>
         <div class="field-grid">
           <div class="field-item">
-            <strong>Your Stops (<code>📍 Pin</code> / <code>🔍 Edit</code> / <code>Reset</code>)</strong>
-            Tap <strong>Pin</strong> to drop an exact pickup/dropoff dot on the map, or
-            <strong>Edit</strong> to search any landmark/suburb (like <em>Juinagar</em>).
+            <strong>Search Home, Saved Stops &amp; Recent Searches</strong>
+            Floating <strong>Pickup</strong> / <strong>Dropoff</strong> labels with live place
+            autocomplete, 1-tap swap, and favorite stars. Tapping a recent search loads it back
+            into the form so you can edit it first.
           </div>
           <div class="field-item">
-            <strong>Distance Limits (<code>0.5–30 km</code> / <code>Any</code>)</strong>
-            Caps straight-line distance on <strong>both</strong> pickup and dropoff ends. Set either
-            slider to <strong>Any</strong> to allow unlimited distance on that side.
+            <strong>Live Hero Map (<code>Fit</code>, <code>Expand Map</code>, Resize)</strong>
+            Drag the handle under the map to resize it. Tap <strong>Fit</strong> to zoom out to both
+            stops, or tap any map dot/route line to focus that ride in the list.
           </div>
           <div class="field-item">
-            <strong>Area Chips &amp; Address Box (<code>Load Next 5</code>)</strong>
-            Filter start/end neighborhoods (<em>Mumbai</em>, <em>Navi Mumbai</em>, <em>Wakad</em>).
-            Exact street addresses populate once routes load (via <strong>Route</strong> or
-            <strong>Load Next 5</strong>).
+            <strong>Distance Limits &amp; Center-Pin Picker</strong>
+            Limit Pickup and Dropoff independently (or keep <strong>Any km</strong>). Use
+            <strong>Pin</strong> to slide a map pin onto your exact spot, or <strong>Edit</strong>
+            to search by name.
           </div>
           <div class="field-item">
-            <strong>Sort, Ride Options, Time &amp; Max Price (₹)</strong>
-            Sort by closeness, time, or price. Instant toggles for <code>❄️ AC</code>,
-            <code>🪑 Max 2 back</code>, <code>⚡ Instant Book</code>, <code>✓ Verified</code>,
-            departure window, and <strong>Max Price (₹)</strong>.
+            <strong><code>Price</code>, <code>Time</code> &amp; <code>Filters</code></strong>
+            Max <code>₹</code> price, custom <code>FROM</code>/<code>TO</code> time range slider
+            with presets, area chips, street address search, comfort filters, and extra BlaBlaCar
+            options (<em>Power, EV, Pets, Smoking</em>).
           </div>
           <div class="field-item">
-            <strong>More Filters (<code>Power</code>, <code>EV</code>, <code>Pets</code>, <code>Smoking</code>)</strong>
-            Enable extra BlaBlaCar car/driver options (syncs matching rides in 1 cached request).
+            <strong>On-Route Checker (<code>Check routes</code>)</strong>
+            Pick <strong>All rides</strong> (default), <strong>Your list</strong>, or
+            <strong>Not in list</strong> to load real road trips and spot cars passing near your
+            stops along the way. Choose <strong>Top 15 / 30 / 50</strong>, a custom count, or
+            <strong>Check all</strong> (warns before large batches).
           </div>
           <div class="field-item">
-            <strong>On-Route Finder &amp; Header <code>ⓘ</code></strong>
-            <strong>Check Next 8 On-Route</strong> checks real driving paths at a safe <code>1.2s</code>
-            pace for cars passing nearby mid-route. <code>ⓘ</code> shows session status (<em>Guest</em>
-            vs <em>Signed in</em>) and cached route counts.
+            <strong>Icon Badges, <code>Route</code>, <code>Show car</code> &amp; <code>Book ↗</code></strong>
+            Wrapping icon chips (<em>Verified, AC, Max 2, Instant, EV</em>) never truncate. Tap
+            <strong>Show car</strong> to lazily check car model &amp; driver notes (cached 6 hrs),
+            then tap <strong>Book ↗</strong> to finish on BlaBlaCar.
           </div>
         </div>
       </div>
 
       <div class="card">
-        <h2>Option A: Userscript (Recommended for Mobile &amp; Desktop)</h2>
-        <p class="muted">
-          Works automatically once installed: <strong>iPhone/iPad Safari</strong> (Stay /
-          Userscripts app), <strong>Android</strong> (Firefox + Tampermonkey, Edge Canary, Quetta,
-          Lemur), and <strong>Desktop</strong> (Tampermonkey / Violentmonkey).
+        <h2>Option 2: Browser Extension (Desktop)</h2>
+        <p class="muted" style="margin: 0 0 10px">
+          Pre-built extension packages from the latest GitHub Release:
         </p>
-        <a
-          class="btn"
-          href="https://raw.githubusercontent.com/kaustubh135/BetterBlaCar/main/docs/betterblacar.user.js"
-        >
-          Install Userscript (.user.js)
-        </a>
-        <a
-          class="btn btn-secondary"
-          href="https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js"
-        >
-          CDN Userscript Link (jsDelivr)
-        </a>
+        <div class="cta-row" style="margin-top: 4px">
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/kaustubh135/BetterBlaCar/releases/download/v0.1.0-beta.1/BetterBlaCar-v0.1.0-beta.1-chrome-extension.zip"
+          >
+            Chrome / Edge / Brave (.zip)
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/kaustubh135/BetterBlaCar/releases/download/v0.1.0-beta.1/BetterBlaCar-v0.1.0-beta.1-firefox-extension.zip"
+          >
+            Firefox (.zip)
+          </a>
+        </div>
+        <ol>
+          <li>
+            <strong>Chrome / Edge / Brave:</strong> unzip, open <code>chrome://extensions</code>,
+            enable <strong>Developer mode</strong>, and click <strong>Load unpacked</strong>.
+          </li>
+          <li>
+            <strong>Firefox:</strong> unzip, open <code>about:debugging#/runtime/this-firefox</code>,
+            click <strong>Load Temporary Add-on</strong>, and select <code>manifest.json</code>.
+          </li>
+        </ol>
       </div>
 
       <div class="card">
-        <h2>Option B: Bookmarklet (Works on Stock Chrome Android &amp; Desktop)</h2>
-        <p class="muted">
-          <strong>Desktop:</strong> drag the blue button directly to your bookmarks bar.<br />
-          <strong>Android Chrome:</strong> Chrome does not allow websites to create bookmarks directly
-          for security — tap <strong>Copy Code for Bookmark</strong>, then save it as a bookmark URL
-          once.
+        <h2>Option 3: Userscript / Bookmarklet (Optional)</h2>
+        <p class="muted" style="margin: 0 0 10px">
+          Works with Tampermonkey/Violentmonkey (Desktop &amp; Android Firefox/Edge Canary/Quetta)
+          or as a bookmarklet in stock Chrome:
         </p>
-        <p
-          style="
-            background: #fef3c7;
-            border: 1px solid #fde68a;
-            color: #92400e;
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 13px;
-            margin: 8px 0 12px;
-          "
-        >
-          <strong>Important on Android:</strong> Do <strong>not</strong> paste the code directly into
-          Chrome's address/search bar (Chrome will turn it into a Google Search). Always save it in a
-          <strong>Bookmark's URL</strong> first, then run it by typing <code>BetterBlaCar</code>.
-        </p>
-        <div>
+        <div class="cta-row" style="margin-top: 4px">
+          <a
+            class="btn btn-secondary"
+            href="https://raw.githubusercontent.com/kaustubh135/BetterBlaCar/main/docs/betterblacar.user.js"
+          >
+            Install Userscript (.user.js)
+          </a>
           <a
             id="bookmarklet-drag"
-            class="btn"
+            class="btn btn-secondary"
             href="javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js?v='+Math.floor(Date.now()/300000);document.head.appendChild(s);})();"
           >
             ★ BetterBlaCar (Drag to Bookmarks Bar)
           </a>
           <button id="copy-btn" type="button" class="btn btn-secondary">
-            Copy Code for Bookmark
+            Copy Bookmarklet Code
           </button>
+        </div>
+        <div class="note-warn">
+          <strong>Stock Chrome Android:</strong> Do <strong>not</strong> paste the code into
+          Chrome&rsquo;s address bar. Save it inside a Bookmark&rsquo;s <strong>URL</strong> field
+          (<code>⋮ → ☆ → Edit</code>) named <code>BetterBlaCar</code>, then tap it from the dropdown
+          while on <code>blablacar.in</code>.
         </div>
         <div id="copy-banner" class="copy-banner" role="status" aria-live="polite"></div>
         <textarea id="bm-code" readonly>javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js?v='+Math.floor(Date.now()/300000);document.head.appendChild(s);})();</textarea>
-        <ol>
-          <li>Tap <strong>Copy Code for Bookmark</strong> above.</li>
-          <li>
-            <strong>Save bookmark (Android Chrome):</strong> Tap Chrome's <code>⋮</code> menu →
-            <code>☆</code> (Bookmark this page) → tap <strong>Edit</strong> at the bottom → rename it
-            to <code>BetterBlaCar</code> → replace the <strong>URL</strong> box with the copied code
-            and save.
-          </li>
-          <li>Open <code>https://www.blablacar.in</code> and run a normal ride search.</li>
-          <li>
-            <strong>Desktop Chrome/Edge:</strong> Click <strong>BetterBlaCar</strong> in your
-            bookmarks bar.<br />
-            <strong>Stock Chrome Android:</strong> Tap Chrome's address bar while staying on the
-            search results tab, type <code>BetterBlaCar</code>, and tap your saved bookmark
-            (<code>★ BetterBlaCar</code>) from the dropdown.
-          </li>
-        </ol>
       </div>
 
       <div class="card">
-        <h2>Option C: Full Repository &amp; Browser Extensions</h2>
-        <p class="muted">
-          Source code, build instructions for Chrome/Edge (<code>dist/extension</code>) and
-          Firefox Desktop/Android (<code>dist/firefox</code>):
-        </p>
-        <a class="btn btn-secondary" href="https://github.com/kaustubh135/BetterBlaCar">
-          View on GitHub
-        </a>
-        <a
-          class="btn btn-secondary"
-          href="https://github.com/kaustubh135/BetterBlaCar/blob/main/PRIVACY.md"
-        >
-          Privacy Policy
-        </a>
+        <div class="cta-row" style="margin-top: 0">
+          <a class="btn btn-secondary" href="https://github.com/kaustubh135/BetterBlaCar">
+            View Source on GitHub
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/kaustubh135/BetterBlaCar/blob/main/PRIVACY.md"
+          >
+            Privacy Policy
+          </a>
+        </div>
         <p class="muted" style="margin: 10px 0 0; font-size: 12px">
           Independent, unofficial open-source helper (MIT License) — not affiliated with BlaBlaCar
           (Comuto SA). Map tiles &amp; place search by OpenStreetMap contributors &amp; Nominatim.
@@ -390,8 +512,8 @@
       function showCopyFeedback(fromDragClick) {
         var banner = document.getElementById("copy-banner");
         banner.innerHTML = fromDragClick
-          ? "<strong>Code copied!</strong> Drag the blue button to your Bookmarks Bar on Desktop — or on mobile, tap <strong>⋮ → ☆ → Edit</strong> and paste into the bookmark's <strong>URL</strong> field."
-          : "<strong>Copied bookmarklet code!</strong> Now tap Chrome's <strong>⋮ → ☆</strong> → <strong>Edit</strong>, rename to <code>BetterBlaCar</code>, and paste into the <strong>URL</strong> field (do not paste in the search bar).";
+          ? "<strong>Code copied!</strong> Drag the button to your Bookmarks Bar on Desktop — or on mobile, tap <strong>⋮ → ☆ → Edit</strong> and paste into the bookmark&rsquo;s <strong>URL</strong> field."
+          : "<strong>Copied bookmarklet code!</strong> Save it via <strong>⋮ → ☆ → Edit</strong>, rename to <code>BetterBlaCar</code>, and paste into the <strong>URL</strong> field.";
         banner.classList.add("show");
       }
 
@@ -431,13 +553,9 @@
           for (var j = 0; j < shotTabs.length; j++) {
             shotTabs[j].classList.toggle("active", shotTabs[j].getAttribute("data-shot") === target);
           }
+          document.getElementById("shot-android").style.display = target === "android" ? "" : "none";
           document.getElementById("shot-desktop").style.display = target === "desktop" ? "" : "none";
-          document.getElementById("shot-mobile").style.display = target === "mobile" ? "" : "none";
         });
-      }
-      if (window.innerWidth <= 680) {
-        var mobileBtn = document.querySelector('.shot-tab[data-shot="mobile"]');
-        if (mobileBtn) mobileBtn.click();
       }
     </script>
   </body>
