@@ -11,6 +11,7 @@ import type {
   SortMode,
 } from "../../core/types";
 import { IconClose, IconPin, IconSearch } from "./icons";
+import type { AndroidAppSettings } from "../../platforms/shared/platform-bridge";
 
 export type SheetMode = "none" | "radius" | "price" | "time" | "all" | "session";
 
@@ -851,9 +852,26 @@ export function countActiveSheetFilters(filters: FilterState): number {
   return n;
 }
 
-export function createDefaultAndroidFilters(): FilterState {
+export function createDefaultAndroidFilters(settings?: AndroidAppSettings): FilterState {
+  if (!settings) {
+    return {
+      ...DEFAULT_FILTER_STATE,
+      serverFacets: { ...DEFAULT_FILTER_STATE.serverFacets },
+      selectedDepartureAreas: [],
+      selectedArrivalAreas: [],
+    };
+  }
   return {
     ...DEFAULT_FILTER_STATE,
+    maxPickupKm: settings.defaultMaxPickupKm,
+    maxDropoffKm: settings.defaultMaxDropoffKm,
+    maxPrice: settings.defaultMaxPrice,
+    sortBy: settings.defaultSortBy,
+    acOnly: settings.defaultAcOnly,
+    max2BackOnly: settings.defaultMax2BackOnly,
+    instantBookingOnly: settings.defaultInstantBookingOnly,
+    verifiedOnly: settings.defaultVerifiedOnly,
+    useCorridorMatch: settings.defaultUseCorridorMatch,
     serverFacets: { ...DEFAULT_FILTER_STATE.serverFacets },
     selectedDepartureAreas: [],
     selectedArrivalAreas: [],

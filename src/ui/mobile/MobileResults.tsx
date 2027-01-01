@@ -44,15 +44,20 @@ import {
   IconInstant,
   IconMax2,
   IconRoute,
+  IconSettings,
   IconSliders,
   IconStar,
   IconTarget,
   IconVerified,
 } from "./icons";
+import { SettingsSheet } from "./SettingsSheet";
+import type { AndroidAppSettings } from "../../platforms/shared/platform-bridge";
 
 interface MobileResultsProps {
   client: BlaBlaCarClient;
   state: AppControllerState;
+  settings: AndroidAppSettings;
+  onSaveSettings: (next: AndroidAppSettings) => void;
   onBackToSearch: () => void;
   onOpenExternalUrl: (url: string) => void;
   onShowNativeWebView: () => void;
@@ -222,6 +227,8 @@ function shortDateLabel(iso: string | undefined): string {
 export function MobileResults({
   client,
   state,
+  settings,
+  onSaveSettings,
   onBackToSearch,
   onOpenExternalUrl,
   onShowNativeWebView,
@@ -232,7 +239,8 @@ export function MobileResults({
   onSearchPlaces,
   onResolvePlace,
 }: MobileResultsProps) {
-  const [filters, setFilters] = useState<FilterState>(createDefaultAndroidFilters);
+  const [filters, setFilters] = useState<FilterState>(() => createDefaultAndroidFilters(settings));
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [customOrigin, setCustomOrigin] = useState<LocationAnchor | null>(null);
   const [customDest, setCustomDest] = useState<LocationAnchor | null>(null);
   const [selectedTripId, setSelectedTripId] = useState<string | null>(null);
@@ -303,6 +311,10 @@ export function MobileResults({
 
   useEffect(() => {
     const handler = (): boolean => {
+      if (settingsOpen) {
+        setSettingsOpen(false);
+        return true;
+      }
       if (routeSheetOpen) {
         setConfirmAllOpen(false);
         setRouteSheetOpen(false);
@@ -330,7 +342,7 @@ export function MobileResults({
     };
     onRegisterBackHandler(handler);
     return () => onRegisterBackHandler(null);
-  }, [onRegisterBackHandler, routeSheetOpen, sheetMode, pinMode, mapExpanded]);
+  }, [onRegisterBackHandler, settingsOpen, routeSheetOpen, sheetMode, pinMode, mapExpanded]);
 
   const contextKey = `${state.context?.fromPlaceId ?? state.context?.fromLabel ?? ""}|${state.context?.toPlaceId ?? state.context?.toLabel ?? ""}|${state.context?.departureDate ?? ""}|${state.context?.requestedSeats ?? 1}`;
 
@@ -1251,29 +1263,27 @@ export function MobileResults({
             </div>
           </div>
 
-          <button
-            type="button"
-            class={`te-guest-pill ${
-              health.circuitBreakerTripped
-                ? "is-danger"
-                : health.authMode === "authenticated"
-                  ? "is-warn"
-                  : ""
-            }`}
-            onClick={() => setSheetMode("session")}
-          >
-            <i
-              class="te-dot"
-              style={{
-                background: health.circuitBreakerTripped
-                  ? "var(--te-danger)"
-                  : health.authMode === "authenticated"
-                    ? "var(--te-warn)"
-                    : "var(--te-pickup)",
-              }}
-            />
-            {health.circuitBreakerTripped ? "Paused" : "Guest"}
-          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
+            {health.circuitBreakerTripped && (
+              <button
+                type="button"
+                class="te-guest-pill is-danger"
+                onClick={() => setSheetMode("session")}
+              >
+                <i class="te-dot" style={{ background: "var(--te-danger)" }} />
+                Paused
+              </button>
+            )}
+            <button
+              type="button"
+              class="te-icon-btn"
+              title="Settings"
+              aria-label="Settings"
+              onClick={() => setSettingsOpen(true)}
+            >
+              <IconSettings size={16} />
+            </button>
+          </div>
         </div>
 
         {/* Option C: Adjustable Rounded Live Hero Map Card (Expands Fullscreen on Tap) */}
@@ -2020,6 +2030,32 @@ export function MobileResults({
         onResetCircuitBreaker={() => client.resetCircuitBreaker()}
         onResetGuestSession={onResetGuestSession}
         onShowNativeWebView={onShowNativeWebView}
+      />
+
+      <SettingsSheet
+        open={settingsOpen}
+        settings={settings}
+        showApplyNow={true}
+        onClose={() => setSettingsOpen(false)}
+        onSave={(next, applyNow) => {
+          onSaveSettings(next);
+          if (applyNow) {
+            setFilters((prev) => ({
+              ...prev,
+              maxPickupKm: next.defaultMaxPickupKm,
+              maxDropoffKm: next.defaultMaxDropoffKm,
+              maxPrice: next.defaultMaxPrice,
+              sortBy: next.defaultSortBy,
+              acOnly: next.defaultAcOnly,
+              max2BackOnly: next.defaultMax2BackOnly,
+              instantBookingOnly: next.defaultInstantBookingOnly,
+              verifiedOnly: next.defaultVerifiedOnly,
+              useCorridorMatch: next.defaultUseCorridorMatch,
+            }));
+          }
+        }}
+        onResetSession={onResetGuestSession}
+        onShowBlaBlaCarPage={onShowNativeWebView}
       />
 
       {/* Flexible On-Route Batch Picker & Warning Sheet */}

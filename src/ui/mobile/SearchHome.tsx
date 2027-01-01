@@ -6,10 +6,13 @@ import type {
   SavedPlace,
   SessionHealth,
 } from "../../core/types";
-import { IconClose, IconLink, IconRefresh, IconStar, IconSwap } from "./icons";
+import { IconClose, IconLink, IconSettings, IconStar, IconSwap } from "./icons";
+import { SettingsSheet } from "./SettingsSheet";
+import type { AndroidAppSettings } from "../../platforms/shared/platform-bridge";
 
 interface SearchHomeProps {
   health: SessionHealth;
+  settings: AndroidAppSettings;
   favorites: SavedPlace[];
   recentSearches: RecentSearch[];
   onSearchSuggestions: (query: string) => Promise<LocationSuggestion[]>;
@@ -25,6 +28,7 @@ interface SearchHomeProps {
   onOpenSearchUrl: (rawUrl: string) => string | null;
   onToggleFavorite: (place: SavedPlace) => void;
   onRemoveRecent: (id: string) => void;
+  onSaveSettings: (next: AndroidAppSettings) => void;
   onResetGuestSession?: () => void;
   onShowBlaBlaCarPage?: () => void;
 }
@@ -258,6 +262,7 @@ function StopSlot({
  */
 export function SearchHome({
   health,
+  settings,
   favorites,
   recentSearches,
   onSearchSuggestions,
@@ -266,6 +271,7 @@ export function SearchHome({
   onOpenSearchUrl,
   onToggleFavorite,
   onRemoveRecent,
+  onSaveSettings,
   onResetGuestSession,
   onShowBlaBlaCarPage,
 }: SearchHomeProps) {
@@ -278,6 +284,7 @@ export function SearchHome({
   const [pasteError, setPasteError] = useState<string | null>(null);
   const [favTarget, setFavTarget] = useState<"from" | "to">("from");
   const [submitting, setSubmitting] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [loadedRecentHint, setLoadedRecentHint] = useState<string | null>(null);
   const composerRef = useRef<HTMLFormElement>(null);
   const hintTimerRef = useRef<number | null>(null);
@@ -312,43 +319,26 @@ export function SearchHome({
           </div>
           <div>
             <div class="te-wordmark">BetterBlaCar</div>
-            <div class="te-brand-sub">Isolated guest mode</div>
+            <div class="te-brand-sub">Less scrolling, more carpooling</div>
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <span
-            class={`te-guest-pill ${
-              health.circuitBreakerTripped
-                ? "is-danger"
-                : health.authMode === "authenticated"
-                  ? "is-warn"
-                  : ""
-            }`}
-          >
-            <i
-              class="te-dot"
-              style={{
-                background: health.circuitBreakerTripped
-                  ? "var(--te-danger)"
-                  : health.authMode === "authenticated"
-                    ? "var(--te-warn)"
-                    : "var(--te-pickup)",
-              }}
-            />
-            {health.circuitBreakerTripped ? "Paused" : "Guest"}
-          </span>
-          {onResetGuestSession && (
-            <button
-              type="button"
-              class="te-icon-btn"
-              title="Reset guest session"
-              aria-label="Reset guest session"
-              onClick={onResetGuestSession}
-            >
-              <IconRefresh size={15} />
-            </button>
+          {health.circuitBreakerTripped && (
+            <span class="te-guest-pill is-danger">
+              <i class="te-dot" style={{ background: "var(--te-danger)" }} />
+              Paused
+            </span>
           )}
+          <button
+            type="button"
+            class="te-icon-btn"
+            title="Settings"
+            aria-label="Settings"
+            onClick={() => setSettingsOpen(true)}
+          >
+            <IconSettings size={16} />
+          </button>
         </div>
       </header>
 
@@ -356,7 +346,7 @@ export function SearchHome({
         <div class="te-home-body">
           <div>
             <h1 class="te-hero-title">Where are you heading?</h1>
-            <p class="te-hero-sub">All corridor rides open closest-first — zero login required.</p>
+            <p class="te-hero-sub">Exact stops, real routes, less scrolling.</p>
           </div>
 
           {health.circuitBreakerTripped && (
@@ -641,8 +631,8 @@ export function SearchHome({
           </section>
 
           <footer class="te-home-foot">
-            Unofficial helper · Searches stay logged out. Tapping <strong>Book</strong> opens the
-            official BlaBlaCar app or browser.
+            Unofficial helper · Tapping <strong>Book</strong> opens{" "}
+            {settings.bookLinkMode === "browser" ? "your browser" : "BlaBlaCar"}.
             {onShowBlaBlaCarPage && (
               <>
                 {" "}
@@ -654,6 +644,15 @@ export function SearchHome({
           </footer>
         </div>
       </main>
+
+      <SettingsSheet
+        open={settingsOpen}
+        settings={settings}
+        onClose={() => setSettingsOpen(false)}
+        onSave={(next) => onSaveSettings(next)}
+        onResetSession={onResetGuestSession}
+        onShowBlaBlaCarPage={onShowBlaBlaCarPage}
+      />
     </div>
   );
 }

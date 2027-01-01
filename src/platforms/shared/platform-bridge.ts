@@ -4,6 +4,7 @@
  */
 export interface AndroidNativeBridge {
   openExternalUrl: (url: string) => void;
+  openExternalUrlWithMode?: (url: string, mode: string) => void;
   haptic?: (kind: string) => void;
   resetGuestSession?: () => void;
   setWebViewVisible?: (visible: boolean) => void;
@@ -75,4 +76,70 @@ export function savePersistedJson<T>(
   } catch {
     // Ignore storage quota errors
   }
+}
+
+export type BookLinkMode = "app" | "browser";
+
+export interface AndroidAppSettings {
+  bookLinkMode: BookLinkMode;
+  defaultMaxPickupKm: number | null;
+  defaultMaxDropoffKm: number | null;
+  defaultMaxPrice: number | null;
+  defaultSortBy: "COMBINED" | "PICKUP_DIST" | "DROPOFF_DIST" | "MAX_ENDPOINT" | "DEPARTURE_TIME" | "PRICE";
+  defaultAcOnly: boolean;
+  defaultMax2BackOnly: boolean;
+  defaultInstantBookingOnly: boolean;
+  defaultVerifiedOnly: boolean;
+  defaultUseCorridorMatch: boolean;
+}
+
+export const DEFAULT_ANDROID_SETTINGS: AndroidAppSettings = {
+  bookLinkMode: "app",
+  defaultMaxPickupKm: null,
+  defaultMaxDropoffKm: null,
+  defaultMaxPrice: null,
+  defaultSortBy: "COMBINED",
+  defaultAcOnly: false,
+  defaultMax2BackOnly: false,
+  defaultInstantBookingOnly: false,
+  defaultVerifiedOnly: false,
+  defaultUseCorridorMatch: true,
+};
+
+const VALID_SORT_MODES = new Set<AndroidAppSettings["defaultSortBy"]>([
+  "COMBINED",
+  "PICKUP_DIST",
+  "DROPOFF_DIST",
+  "MAX_ENDPOINT",
+  "DEPARTURE_TIME",
+  "PRICE",
+]);
+
+function normalizeKmOrNull(raw: unknown): number | null {
+  if (raw === null || raw === undefined || raw === "") return null;
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+export function normalizeAndroidSettings(raw: Partial<AndroidAppSettings> | null | undefined): AndroidAppSettings {
+  if (!raw || typeof raw !== "object") return { ...DEFAULT_ANDROID_SETTINGS };
+  const sort =
+    raw.defaultSortBy && VALID_SORT_MODES.has(raw.defaultSortBy)
+      ? raw.defaultSortBy
+      : DEFAULT_ANDROID_SETTINGS.defaultSortBy;
+  return {
+    bookLinkMode: raw.bookLinkMode === "browser" ? "browser" : "app",
+    defaultMaxPickupKm: normalizeKmOrNull(raw.defaultMaxPickupKm),
+    defaultMaxDropoffKm: normalizeKmOrNull(raw.defaultMaxDropoffKm),
+    defaultMaxPrice: normalizeKmOrNull(raw.defaultMaxPrice),
+    defaultSortBy: sort,
+    defaultAcOnly: Boolean(raw.defaultAcOnly),
+    defaultMax2BackOnly: Boolean(raw.defaultMax2BackOnly),
+    defaultInstantBookingOnly: Boolean(raw.defaultInstantBookingOnly),
+    defaultVerifiedOnly: Boolean(raw.defaultVerifiedOnly),
+    defaultUseCorridorMatch:
+      raw.defaultUseCorridorMatch === undefined
+        ? DEFAULT_ANDROID_SETTINGS.defaultUseCorridorMatch
+        : Boolean(raw.defaultUseCorridorMatch),
+  };
 }

@@ -2,9 +2,9 @@
 
 BetterBlaCar helps you find the **exact right carpool ride** on `blablacar.in` instead of scrolling through hundreds of city-wide results across Mumbai, Navi Mumbai, Thane, Pune, and Pimpri-Chinchwad.
 
-Pick your **exact pickup and dropoff areas**, limit distances independently on **both ends** (or leave either side on `Any km`), inspect **every driver's real road route on an interactive map**, check **optional car model & driver notes**, and spot **cars passing near your stops along the way** — running **100% client-side in Guest mode** with zero login required.
+Pick your **exact pickup and dropoff areas**, limit distances independently on **both ends** (or leave either side on `Any km`), inspect **every driver's real road route on an interactive map**, check **optional car model & driver notes**, and spot **cars passing near your stops along the way** — less scrolling, more carpooling.
 
-> **Latest Beta APK (`v0.1.0-beta.1`):** **[Download from GitHub Releases](https://github.com/kaustubh135/BetterBlaCar/releases/tag/v0.1.0-beta.1)**  
+> **Latest Beta APK (`v0.1.0-beta.2`):** **[Download from GitHub Releases](https://github.com/kaustubh135/BetterBlaCar/releases/tag/v0.1.0-beta.2)**  
 > **Quick Install & Guide Page:** **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)**
 
 ---
@@ -23,7 +23,7 @@ Pick your **exact pickup and dropoff areas**, limit distances independently on *
 
 ## Quick Start (Android App — 60 Seconds)
 
-1. **Install the Beta APK** from **[GitHub Releases](https://github.com/kaustubh135/BetterBlaCar/releases/tag/v0.1.0-beta.1)** (`BetterBlaCar-v0.1.0-beta.1.apk`).
+1. **Install the Beta APK** from **[GitHub Releases](https://github.com/kaustubh135/BetterBlaCar/releases/tag/v0.1.0-beta.2)** (`BetterBlaCar-v0.1.0-beta.2.apk`).
 2. **Enter your exact stops** — tap **Pickup** and **Dropoff**, pick your date & seats, and tap **Find rides** *(you can also star favorite stops, tap a **Recent Search** to load and tweak it, or share any `blablacar.in/search?...` link directly to BetterBlaCar)*.
 3. **Narrow results fast** — adjust the live map card, tap **`Any km`**, **`Price`**, **`Time`**, or **`Filters`** to refine both ends independently, or drop an exact map pin with **`Pin`**.
 4. **Check routes & cars, then book** — tap **`Check routes`** to find cars passing nearby along the way, tap **`Route`** or **`Show car`** on any card to see the exact highway path, street addresses, car model, and driver note, then tap **`Book ↗`** to finish on the official BlaBlaCar app or browser.
@@ -36,7 +36,7 @@ Pick your **exact pickup and dropoff areas**, limit distances independently on *
 | :--- | :--- |
 | **Search Home (`Pickup`, `Dropoff`, Swap `⇅`, `★`)** | Floating-label stop search with live autocomplete (OpenStreetMap Nominatim + BlaBlaCar fallback). Star stops for **Saved Stops**, swap directions in 1 tap, or paste/share a `blablacar.in/search?...` URL. |
 | **Recent Searches** | Tapping a recent route **loads it back into the form** (stops, date, seats) so you can tweak it before tapping **Find rides**. |
-| **Top Route Pill & `Guest` Badge** | Shows your active route, date, seats, and ride count. Tap **`Guest`** to view request counts, cache info, or reset your isolated guest session. |
+| **Top Route Pill & Settings (`⚙`)** | Shows your active route, date, seats, and ride count. Tap **`⚙`** to save **default preselected filters** (distance, max price, comfort toggles, sort order) and choose whether **`Book ↗`** opens the **BlaBlaCar app (if installed)** or your **browser only**. |
 | **Live Hero Map Card (`Fit`, `Expand Map ⤢`, Drag Bar)** | Drag the bar below the map to resize it (or double-tap to toggle height). **`Fit`** zooms out to both Pickup and Dropoff pins; **`Expand Map ⤢`** opens fullscreen with zoom controls and a floating ride card. Clicking any dot/line scrolls the list straight to that ride. |
 | **`Any km` (Distance Limits & Center-Pin Picker)** | Set independent limits on Pickup and Dropoff (or leave as `Any km`). Tap **`Pin`** to slide a color-coded map pin over your exact spot, or **`Edit`** to search by name. Returns right back to your filter sheet when saved. |
 | **`Price`, `Time` & `Filters`** | Quick presets + custom max `₹`, `FROM`/`TO` departure time picker with dual-thumb slider & overnight wraparound (`Morning`, `Afternoon`, `Evening`, `Night`), pickup/dropoff area chips, street address filter, ride comfort toggles (`AC`, `Max 2`, `Instant`, `Verified`), and extra BlaBlaCar options (`Power`, `EV`, `Pets`, `Smoking`). |
@@ -48,9 +48,9 @@ Pick your **exact pickup and dropoff areas**, limit distances independently on *
 ## How to Set It Up (Choose Your Device)
 
 ### Option 1: Android App (Recommended — Primary Target)
-Standalone guest-mode Android app (`apps/android/`) running inside an isolated `WebView` with **zero login**, a custom **Search Home** screen, edge-to-edge layout, Back-button navigation, **`Reset Guest Session`**, and 1-tap **`Book ↗`** handoff to the official BlaBlaCar app.
+Standalone Android app (`apps/android/`) with a custom **Search Home** screen, **Settings** (saved default filters + BlaBlaCar app vs browser booking), edge-to-edge layout, Back-button navigation, and 1-tap **`Book ↗`** handoff.
 
-- **Download Beta APK:** Grab **`BetterBlaCar-v0.1.0-beta.1.apk`** from **[GitHub Releases](https://github.com/kaustubh135/BetterBlaCar/releases)** (built automatically via GitHub Actions).
+- **Download Beta APK:** Grab **`BetterBlaCar-v0.1.0-beta.2.apk`** from **[GitHub Releases](https://github.com/kaustubh135/BetterBlaCar/releases)** (built automatically via GitHub Actions).
 - **Share Links Directly:** From Chrome or the BlaBlaCar app, share any `blablacar.in/search?...` link to **BetterBlaCar** to jump straight to the filtered map.
 - **Build & Install Locally:**
   ```powershell

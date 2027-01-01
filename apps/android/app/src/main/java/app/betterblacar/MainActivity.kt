@@ -279,11 +279,50 @@ class MainActivity : AppCompatActivity() {
         return match?.value?.trimEnd('.', ',', ')', '>') ?: ""
     }
 
-    private fun openExternal(rawUrl: String) {
+    private fun isBlaBlaPackage(pkg: String): Boolean {
+        val low = pkg.lowercase()
+        return low == "com.comuto" || low.contains("blablacar") || low.contains("comuto")
+    }
+
+    private fun openExternal(rawUrl: String, mode: String = "app") {
         runCatching {
             val uri = Uri.parse(rawUrl)
             if (uri.scheme != "https" && uri.scheme != "http") return
-            startActivity(Intent(Intent.ACTION_VIEW, uri))
+
+            if (mode == "browser") {
+                val probe = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"))
+                    .addCategory(Intent.CATEGORY_BROWSABLE)
+                val defaultPkg = packageManager.resolveActivity(probe, 0)?.activityInfo?.packageName
+                val browsers = packageManager.queryIntentActivities(probe, 0)
+                    .map { it.activityInfo.packageName }
+                    .filter { it != packageName && !isBlaBlaPackage(it) }
+                    .distinct()
+                val targetPkg = when {
+                    defaultPkg != null && defaultPkg != packageName && !isBlaBlaPackage(defaultPkg) &&
+                        defaultPkg != "android" -> defaultPkg
+                    browsers.isNotEmpty() -> browsers.first()
+                    else -> null
+                }
+                val browserIntent = Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)
+                if (targetPkg != null) {
+                    browserIntent.setPackage(targetPkg)
+                }
+                startActivity(browserIntent)
+                return
+            }
+
+            // Default ("app"): target BlaBlaCar app directly if installed, else fall back cleanly
+            val viewIntent = Intent(Intent.ACTION_VIEW, uri)
+            val appMatches = packageManager.queryIntentActivities(viewIntent, 0)
+                .map { it.activityInfo.packageName }
+                .firstOrNull { isBlaBlaPackage(it) }
+            if (appMatches != null) {
+                runCatching {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage(appMatches))
+                    return
+                }
+            }
+            startActivity(viewIntent)
         }.onFailure {
             Toast.makeText(this, "No app found to open link", Toast.LENGTH_SHORT).show()
         }
@@ -407,7 +446,13 @@ class MainActivity : AppCompatActivity() {
     private inner class NativeBridge {
         @JavascriptInterface
         fun openExternalUrl(url: String) {
-            mainHandler.post { openExternal(url) }
+            mainHandler.post { openExternal(url, "app") }
+        }
+
+        @JavascriptInterface
+        fun openExternalUrlWithMode(url: String, mode: String) {
+            val safeMode = if (mode == "browser") "browser" else "app"
+            mainHandler.post { openExternal(url, safeMode) }
         }
 
         @JavascriptInterface
@@ -427,7 +472,7 @@ class MainActivity : AppCompatActivity() {
             mainHandler.post {
                 uiReady = false
                 loadingActions.visibility = View.GONE
-                loadingStatus.text = "Clearing guest session…"
+                loadingStatus.text = "Refreshing session…"
                 loadingCurtain.alpha = 1f
                 loadingCurtain.visibility = View.VISIBLE
                 returnPill.visibility = View.GONE

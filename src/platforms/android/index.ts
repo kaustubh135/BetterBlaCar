@@ -30,15 +30,19 @@ import { MobileResults } from "../../ui/mobile/MobileResults";
 import { SearchHome } from "../../ui/mobile/SearchHome";
 import { createPageRuntime } from "../shared/page-runtime";
 import {
+  DEFAULT_ANDROID_SETTINGS,
   getAndroidBridge,
   loadPersistedJson,
+  normalizeAndroidSettings,
   parseSafeAreaInsets,
   savePersistedJson,
+  type AndroidAppSettings,
   type SafeAreaInsets,
 } from "../shared/platform-bridge";
 
 const STORAGE_FAVORITES = "bbc_android_favorites_v1";
 const STORAGE_RECENTS = "bbc_android_recents_v1";
+const STORAGE_SETTINGS = "bbc_android_settings_v1";
 const MAX_RECENTS = 8;
 
 type AppScreen = "home" | "results";
@@ -92,6 +96,9 @@ function sameSavedPlace(a: SavedPlace, b: SavedPlace): boolean {
     STORAGE_RECENTS,
     [],
     bridge
+  );
+  let settings: AndroidAppSettings = normalizeAndroidSettings(
+    loadPersistedJson<Partial<AndroidAppSettings>>(STORAGE_SETTINGS, DEFAULT_ANDROID_SETTINGS, bridge)
   );
 
   let state: AppControllerState = {
@@ -310,11 +317,20 @@ function sameSavedPlace(a: SavedPlace, b: SavedPlace): boolean {
   }
 
   function handleOpenExternalUrl(url: string) {
-    if (bridge) {
+    if (bridge?.openExternalUrlWithMode) {
+      bridge.openExternalUrlWithMode(url, settings.bookLinkMode);
+    } else if (bridge) {
       bridge.openExternalUrl(url);
     } else {
       window.open(url, "_blank", "noopener,noreferrer");
     }
+  }
+
+  function handleSaveSettings(next: AndroidAppSettings) {
+    bridge?.haptic?.("success");
+    settings = normalizeAndroidSettings(next);
+    savePersistedJson(STORAGE_SETTINGS, settings, bridge);
+    renderUi();
   }
 
   function handleToggleFavorite(place: SavedPlace) {
@@ -429,6 +445,7 @@ function sameSavedPlace(a: SavedPlace, b: SavedPlace): boolean {
       render(
         h(SearchHome, {
           health,
+          settings,
           favorites,
           recentSearches,
           onSearchSuggestions: searchPlacesWithFallback,
@@ -437,6 +454,7 @@ function sameSavedPlace(a: SavedPlace, b: SavedPlace): boolean {
           onOpenSearchUrl: openFromSharedUrl,
           onToggleFavorite: handleToggleFavorite,
           onRemoveRecent: handleRemoveRecent,
+          onSaveSettings: handleSaveSettings,
           onResetGuestSession: bridge?.resetGuestSession
             ? () => bridge.resetGuestSession?.()
             : undefined,
@@ -451,6 +469,8 @@ function sameSavedPlace(a: SavedPlace, b: SavedPlace): boolean {
       h(MobileResults, {
         client,
         state,
+        settings,
+        onSaveSettings: handleSaveSettings,
         onBackToSearch: () => {
           screen = "home";
           bridge?.notifyUiState?.("home");
