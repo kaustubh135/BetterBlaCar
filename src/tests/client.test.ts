@@ -113,4 +113,51 @@ describe("BlaBlaCarClient safety & rate limiting", () => {
     expect(calledUrl.searchParams.get("f[smokers]")).toBeNull();
     expect(calledUrl.searchParams.get("f[pets]")).toBeNull();
   });
+
+  it("fetches and caches /ride/v3 details lazily with trip source and id", async () => {
+    const transport = vi.fn(async () => ({
+      status: 200,
+      ok: true,
+      contentType: "application/json",
+      bodyText: JSON.stringify({
+        trip_conditions: [
+          {
+            driver: {
+              profile: { info: [] },
+              preferences: [
+                { type: "VEHICLE", label: "Grey Tata Nexon EV" },
+                { type: "ELECTRIC_VEHICLE", label: "Electric vehicle" },
+              ],
+            },
+          },
+        ],
+      }),
+    }));
+
+    const client = new BlaBlaCarClient({
+      transport,
+      cache: new ClientCache(),
+      minDelayMs: 0,
+    });
+
+    const first = await client.getRideDetails(
+      { id: "ride-ev-1", source: "CARPOOLING" },
+      { requestedSeats: 2, searchUuid: "su-1" }
+    );
+    const second = await client.getRideDetails(
+      { id: "ride-ev-1", source: "CARPOOLING" },
+      { requestedSeats: 2, searchUuid: "su-1" }
+    );
+    expect(first?.vehicle).toBe("Grey Tata Nexon EV");
+    expect(first?.isElectric).toBe(true);
+    expect(second?.vehicle).toBe("Grey Tata Nexon EV");
+    expect(transport).toHaveBeenCalledTimes(1);
+
+    const calledUrl = new URL((transport.mock.calls[0] as unknown as [string])[0]);
+    expect(calledUrl.pathname).toBe("/ride/v3");
+    expect(calledUrl.searchParams.get("id")).toBe("ride-ev-1");
+    expect(calledUrl.searchParams.get("source")).toBe("CARPOOLING");
+    expect(calledUrl.searchParams.get("requested_seats")).toBe("2");
+    expect(calledUrl.searchParams.get("search_uuid")).toBe("su-1");
+  });
 });

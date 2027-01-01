@@ -1,0 +1,96 @@
+name: Android Beta Release & CI
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build JS targets (Android asset, extensions, userscript)
+        run: npm run build
+
+      - name: Build Android APK (sideloadable beta)
+        working-directory: apps/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Package release assets
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          mkdir -p release-assets
+          TAG="$REF_NAME"
+          if [ "${{ github.event_name }}" != "push" ] || [[ "$REF_NAME" != v* ]]; then
+            TAG="dev-${GITHUB_SHA::7}"
+          fi
+          cp apps/android/app/build/outputs/apk/debug/app-debug.apk "release-assets/BetterBlaCar-${TAG}.apk"
+          (cd dist/extension && zip -r "../../release-assets/BetterBlaCar-${TAG}-chrome-extension.zip" .)
+          (cd dist/firefox && zip -r "../../release-assets/BetterBlaCar-${TAG}-firefox-extension.zip" .)
+          echo "RELEASE_TAG=${TAG}" >> "$GITHUB_ENV"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterBlaCar-${{ env.RELEASE_TAG }}
+          path: release-assets/*
+
+      - name: Publish GitHub Release on version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          name: "BetterBlaCar ${{ github.ref_name }}"
+          body: |
+            ### Install Android Beta APK
+            1. Download **`BetterBlaCar-${{ github.ref_name }}.apk`** below.
+            2. Open the APK on your Android phone and allow installing from your browser/files app if prompted.
+            3. Searches run in isolated **Guest mode** (no login required). Tapping **Book** opens the official BlaBlaCar app or browser.
+
+            ### Browser Extensions (Optional)
+            - **Chrome / Edge / Brave:** unzip `BetterBlaCar-${{ github.ref_name }}-chrome-extension.zip` → load unpacked.
+            - **Firefox:** load `manifest.json` from `BetterBlaCar-${{ github.ref_name }}-firefox-extension.zip`.
+
+            > This beta APK is debug-signed for sideloading and testing. Keep `v0.1.0-beta.*` installs separate if switching to a future release-signed build.
+          files: release-assets/*

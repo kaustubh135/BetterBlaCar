@@ -37,7 +37,12 @@ interface AppProps {
   state: AppControllerState;
   isOpen: boolean;
   inIncognito?: boolean;
+  backLabel?: string;
   onToggleOpen: (open: boolean) => void;
+  onOpenExternalUrl?: (url: string) => void;
+  onShowNativeWebView?: () => void;
+  onHaptic?: (kind: "tap" | "success") => void;
+  onRegisterBackHandler?: (handler: (() => boolean) | null) => void;
   onSyncTrips: (
     incoming: NormalizedTrip[],
     totalCount?: number,
@@ -64,7 +69,12 @@ export function App({
   state,
   isOpen,
   inIncognito = false,
+  backLabel = "Back to BlaBlaCar",
   onToggleOpen,
+  onOpenExternalUrl,
+  onShowNativeWebView,
+  onHaptic,
+  onRegisterBackHandler,
   onSyncTrips,
   onSearchPlaces,
   onResolvePlace,
@@ -94,6 +104,27 @@ export function App({
   const inFlightFacetKeysRef = useRef<Set<string>>(new Set());
 
   useEffect(() => client.onHealthChange(setHealth), [client]);
+
+  useEffect(() => {
+    if (!onRegisterBackHandler) return;
+    const handler = (): boolean => {
+      if (pinMode !== "none") {
+        setPinMode("none");
+        return true;
+      }
+      if (mobileTab !== "list") {
+        setMobileTab("list");
+        return true;
+      }
+      if (selectedTripId) {
+        setSelectedTripId(null);
+        return true;
+      }
+      return false;
+    };
+    onRegisterBackHandler(handler);
+    return () => onRegisterBackHandler(null);
+  }, [onRegisterBackHandler, pinMode, mobileTab, selectedTripId]);
 
   const contextKey = `${state.context?.fromPlaceId ?? state.context?.fromLabel ?? ""}|${state.context?.toPlaceId ?? state.context?.toLabel ?? ""}|${state.context?.departureDate ?? ""}|${state.context?.requestedSeats ?? 1}`;
 
@@ -568,7 +599,7 @@ export function App({
             {isLoadingAll || isLoadingFacet ? "..." : "↻"}
           </button>
           <button type="button" class="bbc-btn bbc-btn-sm" onClick={() => onToggleOpen(false)}>
-            Back to BlaBlaCar
+            {backLabel}
           </button>
         </div>
       </header>
@@ -576,13 +607,24 @@ export function App({
       {health.circuitBreakerTripped && (
         <div class="bbc-alert-bar">
           <span>{health.lastError ?? "Requests paused automatically."}</span>
-          <button
-            type="button"
-            class="bbc-btn bbc-btn-xs"
-            onClick={() => client.resetCircuitBreaker()}
-          >
-            Resume
-          </button>
+          <div style={{ display: "flex", gap: "6px", flexShrink: 0 }}>
+            {onShowNativeWebView && (
+              <button
+                type="button"
+                class="bbc-btn bbc-btn-xs"
+                onClick={onShowNativeWebView}
+              >
+                Open Page
+              </button>
+            )}
+            <button
+              type="button"
+              class="bbc-btn bbc-btn-xs"
+              onClick={() => client.resetCircuitBreaker()}
+            >
+              Resume
+            </button>
+          </div>
         </div>
       )}
 
@@ -687,11 +729,14 @@ export function App({
               isBatchFetchingRoutes={isBatchFetching}
               hasAddressFilter={hasAddressFilter}
               onSelectTrip={(trip) => {
+                onHaptic?.("tap");
                 setSelectedTripId(trip.id);
               }}
               onFetchRoute={(trip) => {
+                onHaptic?.("tap");
                 void handleFetchRoute(trip);
               }}
+              onOpenExternalUrl={onOpenExternalUrl}
               onScanCorridorRoutes={() => void handleScanCorridorRoutes()}
               onBatchFetchRoutes={() => void handleBatchFetchRoutes()}
               onWidenRadius={() =>
@@ -821,6 +866,15 @@ export function App({
                     href={selectedTrip.tripUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={
+                      onOpenExternalUrl
+                        ? (e) => {
+                            e.preventDefault();
+                            onHaptic?.("tap");
+                            onOpenExternalUrl(selectedTrip.tripUrl);
+                          }
+                        : undefined
+                    }
                   >
                     Book ↗
                   </a>

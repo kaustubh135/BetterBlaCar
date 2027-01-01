@@ -104,6 +104,7 @@ export function RouteMap({
       zoomControl: true,
       attributionControl: true,
       preferCanvas: true,
+      renderer: L.canvas({ padding: 0.5, tolerance: 10 }),
     }).setView([18.85, 73.4], 9);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {

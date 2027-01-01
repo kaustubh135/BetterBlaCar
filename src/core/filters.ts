@@ -10,8 +10,8 @@ import type {
 } from "./types";
 
 export const DEFAULT_FILTER_STATE: FilterState = {
-  maxPickupKm: 5,
-  maxDropoffKm: 5,
+  maxPickupKm: null,
+  maxDropoffKm: null,
   useCorridorMatch: true,
   verifiedOnly: false,
   instantBookingOnly: false,
@@ -19,6 +19,8 @@ export const DEFAULT_FILTER_STATE: FilterState = {
   max2BackOnly: false,
   maxPrice: null,
   timeWindow: "ALL",
+  departureTimeMin: null,
+  departureTimeMax: null,
   sortBy: "COMBINED",
   serverFacets: {
     power: false,
@@ -140,14 +142,46 @@ function matchesMetadataFilters(trip: NormalizedTrip, filters: FilterState): boo
   if (filters.maxPrice !== null && trip.priceAmount !== null && trip.priceAmount > filters.maxPrice) {
     return false;
   }
-  if (!matchesTimeWindow(trip.departure.time, filters.timeWindow)) return false;
+  if (filters.departureTimeMin !== null || filters.departureTimeMax !== null) {
+    if (!matchesCustomTimeRange(trip.departure.time, filters.departureTimeMin, filters.departureTimeMax)) {
+      return false;
+    }
+  } else if (!matchesTimeWindow(trip.departure.time, filters.timeWindow)) {
+    return false;
+  }
   return true;
 }
 
-function parseMinutesOfDay(hhmm: string): number | null {
+export function parseMinutesOfDay(hhmm: string): number | null {
   const m = /^(\d{1,2}):(\d{2})/.exec(hhmm.trim());
   if (!m) return null;
-  return parseInt(m[1]!, 10) * 60 + parseInt(m[2]!, 10);
+  const h = parseInt(m[1]!, 10);
+  const mins = parseInt(m[2]!, 10);
+  if (h < 0 || h > 23 || mins < 0 || mins > 59) return null;
+  return h * 60 + mins;
+}
+
+export function formatMinutesOfDay(totalMinutes: number): string {
+  const clamped = Math.max(0, Math.min(1439, Math.round(totalMinutes)));
+  const hh = String(Math.floor(clamped / 60)).padStart(2, "0");
+  const mm = String(clamped % 60).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+function matchesCustomTimeRange(
+  hhmm: string,
+  minMins: number | null,
+  maxMins: number | null
+): boolean {
+  const mins = parseMinutesOfDay(hhmm);
+  if (mins === null) return true;
+  if (minMins !== null && maxMins !== null && minMins > maxMins) {
+    // Overnight wraparound window (e.g., 22:00 – 04:00)
+    return mins >= minMins || mins <= maxMins;
+  }
+  if (minMins !== null && mins < minMins) return false;
+  if (maxMins !== null && mins > maxMins) return false;
+  return true;
 }
 
 function matchesTimeWindow(hhmm: string, window: TimeWindow): boolean {
@@ -307,6 +341,8 @@ export interface CorridorCandidateOptions {
   outerMarginKm?: number;
   /** Maximum straight-line detour (km) allowed for upstream/downstream forward corridor rides. */
   maxDetourKm?: number;
+  /** When true, skips non-distance filters (price, time, areas, amenities, address text). */
+  ignoreMetadataFilters?: boolean;
 }
 
 /**
@@ -328,6 +364,7 @@ export function getCorridorCandidates(
 ): ScoredTrip[] {
   const outerMarginKm = options.outerMarginKm ?? 8;
   const maxDetourKm = options.maxDetourKm ?? 15;
+  const ignoreMeta = options.ignoreMetadataFilters === true;
 
   const ranked: Array<{ trip: ScoredTrip; rankScore: number }> = [];
 
@@ -339,7 +376,29 @@ export function getCorridorCandidates(
       !exceedsRadius(t.effectiveDropoffKm, filters.maxDropoffKm);
     if (alreadyMatchesStrict) continue;
 
-    if (!matchesMetadataFilters(t, filters)) continue;
+    if (!ignoreMeta) {
+      if (!matchesMetadataFilters(t, filters)) continue;
+      if (
+        !matchesAddressText(
+          filters.departureAddressQuery,
+          t.departure.location,
+          t.departure.secondaryLocation,
+          t.pickupAddress
+        )
+      ) {
+        continue;
+      }
+      if (
+        !matchesAddressText(
+          filters.arrivalAddressQuery,
+          t.arrival.location,
+          t.arrival.secondaryLocation,
+          t.dropoffAddress
+        )
+      ) {
+        continue;
+      }
+    }
 
     const inOuterPickup =
       filters.maxPickupKm === null || t.pickupDistanceKm <= filters.maxPickupKm + outerMarginKm;

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BetterBlaCar</string>
+    <string name="return_to_app">← Return to BetterBlaCar</string>
+    <string name="starting_label">Starting guest session…</string>
+</resources>

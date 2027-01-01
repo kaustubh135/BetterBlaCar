@@ -46,45 +46,23 @@ Pick your **exact pickup and dropoff areas**, limit distances independently on *
 
 ## How to Set It Up (Choose Your Device)
 
-### Option 1: Fastest Setup — Quick Install Page (Recommended)
-Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** in your browser:
-- **On Desktop (Chrome / Edge / Firefox):** Drag the blue **BetterBlaCar** button to your bookmarks bar, then click it whenever you're on `blablacar.in/search`.
-- **On Android Chrome (no extra app needed):** Tap **Copy Bookmarklet Code** and follow the 3 steps below.
+### Option 1: Android App (Recommended — Primary Target)
+Standalone guest-mode Android app (`apps/android/`) wrapping the shared BetterBlaCar engine inside an isolated `WebView` with **zero login**, a custom **Search Home** screen (**Saved Stops**, **Recent Searches**, **Swap**, **Paste/Share link**), edge-to-edge layout, Back-button navigation, **`Reset Guest Session`**, and 1-tap **`Book ↗`** handoff to the official BlaBlaCar app.
 
-<details>
-<summary><strong>Step-by-step for Stock Chrome on Android (Bookmarklet)</strong></summary>
-
-1. Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** and tap **Copy Code for Bookmark** *(or copy the code below)*:
-   ```javascript
-   javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js?v='+Math.floor(Date.now()/300000);document.head.appendChild(s);})();
-   ```
-2. **Important:** Do **not** paste this code directly into Chrome's address bar — Chrome treats pasted `javascript:...` code as a Google Search. Instead, save it inside a **Bookmark**:
-   - Tap Chrome's **`⋮` menu → `☆` (Bookmark this page)** → tap **Edit** at the bottom.
-   - Change **Name** to **`BetterBlaCar`**.
-   - Clear the old **URL** field, paste the copied `javascript:...` code there, and go back to save.
-3. Open `https://www.blablacar.in` and search for your ride normally.
-4. Staying on that search results tab, tap the **Chrome address bar**, type **`BetterBlaCar`**, and tap your **`★ BetterBlaCar`** bookmark from the suggestions list.
-5. Tap the floating **BetterBlaCar Filter & Map** button in the bottom-right corner.
-
-</details>
+- **Download Beta APK (Recommended):** Grab the latest **`BetterBlaCar-v*.apk`** from **[GitHub Releases](https://github.com/kaustubh135/BetterBlaCar/releases)** and sideload it on Android (built automatically by GitHub Actions).
+- **Build & Install Locally:**
+  ```powershell
+  npm install
+  npm run build
+  cd apps/android
+  .\gradlew.bat assembleDebug
+  adb install -r app\build\outputs\apk\debug\app-debug.apk
+  ```
+- **Share Links Directly:** From Chrome or the BlaBlaCar app, share any `blablacar.in/search?...` link to **BetterBlaCar** to open straight into the filtered map.
 
 ---
 
-### Option 2: Auto-Run on Every Search (Userscript — Phone & Desktop)
-If you want BetterBlaCar to load **automatically** every time you open `blablacar.in` (no bookmark tapping needed):
-
-1. Install a free userscript manager for your browser:
-   - **iPhone / iPad (Safari):** Install **Userscripts** or **Stay** from the App Store and enable it in *Settings → Safari → Extensions*.
-   - **Android:** Use **Firefox for Android** (with **Tampermonkey** or **Violentmonkey**), **Quetta**, **Lemur**, or **Edge Canary**.
-   - **Desktop (Chrome / Edge / Firefox):** Install **Tampermonkey** or **Violentmonkey**.
-2. Tap to install BetterBlaCar (1-tap):
-   - **GitHub Direct Install Link:** **[Install BetterBlaCar Userscript](https://raw.githubusercontent.com/kaustubh135/BetterBlaCar/main/docs/betterblacar.user.js)**
-   - **CDN Mirror (jsDelivr):** `https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js`
-3. Visit `https://www.blablacar.in`, run any search, and tap **BetterBlaCar Filter & Map**.
-
----
-
-### Option 3: Browser Extension (Chrome, Edge, Brave, Firefox)
+### Option 2: Browser Extension (Desktop — Chrome, Edge, Brave, Firefox)
 
 If you want the dedicated extension popup and one-click **`🕶 Incognito`** launcher on Desktop:
 
@@ -102,6 +80,27 @@ If you want the dedicated extension popup and one-click **`🕶 Incognito`** lau
 
 ---
 
+### Option 3: Quick Web Bookmarklet / Userscript (Optional)
+Generated automatically by the same build pipeline (no separate maintenance). Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** for drag-to-bar Desktop bookmarklet or userscript links:
+- **GitHub Direct Userscript Link:** **[Install BetterBlaCar Userscript](https://raw.githubusercontent.com/kaustubh135/BetterBlaCar/main/docs/betterblacar.user.js)**
+- **Android / Desktop Userscript Managers:** Firefox + Tampermonkey/Violentmonkey, Quetta, Lemur, Edge Canary, or Desktop Tampermonkey.
+
+<details>
+<summary><strong>Stock Chrome on Android (Bookmarklet fallback)</strong></summary>
+
+1. Open **[https://kaustubh135.github.io/BetterBlaCar/](https://kaustubh135.github.io/BetterBlaCar/)** and tap **Copy Code for Bookmark** *(or copy the code below)*:
+   ```javascript
+   javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/kaustubh135/BetterBlaCar@main/docs/betterblacar.user.js?v='+Math.floor(Date.now()/300000);document.head.appendChild(s);})();
+   ```
+2. **Important:** Do **not** paste this code directly into Chrome's address bar — Chrome treats pasted `javascript:...` code as a Google Search. Instead, tap **`⋮` → `☆` → Edit**, rename it to **`BetterBlaCar`**, and paste it into the **URL** field.
+3. Run a search on `https://www.blablacar.in`, then type **`BetterBlaCar`** in the address bar and tap your **`★ BetterBlaCar`** bookmark.
+
+</details>
+
+*(iOS native app support is out of scope for now.)*
+
+---
+
 ## First-Time Tips
 - **Seeing "0 matched" when choosing a specific stop?** Remember that **Pickup** and **Dropoff** limits both apply at the same time. BetterBlaCar shows how many rides match each end alone—tap **Preview Candidates (0 req)**, **Check Next 8 On-Route**, or **Widen / Show Any** to see passing cars immediately.
 - **Searching exact driver addresses:** BlaBlaCar's initial search list only shares city/area names and GPS coordinates. Exact street addresses arrive once a ride's **Route** is loaded (`Route`, `Load Next 5`, or `Check Next 8 On-Route`), and become searchable in the address boxes right away.
@@ -113,11 +112,13 @@ If you want the dedicated extension popup and one-click **`🕶 Incognito`** lau
 
 ### Project Structure
 - `src/core/` — Platform-agnostic geo math (`geo.ts`), dual-radius & hybrid corridor filtering (`filters.ts`), OpenStreetMap Nominatim geocoder (`adapters/nominatim.ts`), BlaBlaCar parsers/API client (`adapters/`), and `IndexedDB` cache (`cache/route-cache.ts`).
-- `src/ui/` — Responsive Preact + Leaflet Shadow DOM UI (`App.tsx`, `FilterSidebar.tsx`, `TripList.tsx`, `RouteMap.tsx`, `DiagnosticsBar.tsx`).
+- `src/ui/` — Shared Preact + Leaflet UI (`mobile/` Transit Editorial Android UI: `SearchHome.tsx`, `MobileResults.tsx`, `FilterSheet.tsx`, `editorial.css`, `icons.tsx`; plus extension/userscript `components/`).
 - `src/platforms/`
-  - `shared/` — Cross-platform fetch/navigation hooks (`page-runtime.ts`) and Shadow DOM mount controller (`overlay-controller.ts`).
+  - `shared/` — Cross-platform fetch/navigation hooks (`page-runtime.ts`), Shadow DOM controller (`overlay-controller.ts`), and Android bridge helpers (`platform-bridge.ts`).
+  - `android/` — Standalone Android WebView app entrypoint (`index.ts`).
   - `extension/` — MV3 scripts for Chrome, Edge, and Firefox (`page-hook.ts`, `content.ts`, `background.ts`, `popup.ts`).
   - `userscript/` — `@run-at document-start` / `@grant none` entrypoint (`index.ts`).
+- `apps/android/` — Thin Kotlin + AndroidX `WebKit` shell (`MainActivity.kt`, edge-to-edge safe areas, Share Intents, isolated guest cookie jar, external `Book ↗` handoff).
 - `src/tests/` — Vitest unit test suite.
 - `docs/` — GitHub Pages setup site (`index.html`), screenshots (`screenshots/`), and CDN/raw userscript (`betterblacar.user.js`).
 
@@ -128,7 +129,7 @@ npm run typecheck
 npm test
 npm run build
 ```
-`npm run build` outputs Chrome/Edge MV3 (`dist/extension`), Firefox Desktop/Android MV3 (`dist/firefox`), and the cross-browser userscript (`dist/userscript/betterblacar.user.js`, synced to `docs/betterblacar.user.js`).
+`npm run build` outputs the Android WebView bundle (`dist/android/bundle.js`, synced to `apps/android/app/src/main/assets/bundle.js`), Chrome/Edge MV3 (`dist/extension`), Firefox Desktop/Android MV3 (`dist/firefox`), and the cross-browser userscript (`dist/userscript/betterblacar.user.js`, synced to `docs/betterblacar.user.js`).
 
 ---
 

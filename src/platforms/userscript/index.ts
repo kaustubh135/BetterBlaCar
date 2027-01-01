@@ -15,7 +15,7 @@ import { createPageRuntime } from "../shared/page-runtime";
   let pendingAuthMode: AuthMode | null = null;
   let pendingSsrCache: unknown = null;
   const pendingPassiveResponses: Array<{
-    endpoint: "search_v9" | "search_map" | "ride_route";
+    endpoint: "search_v9" | "search_map" | "ride_route" | "ride_details";
     url: string;
     payload: unknown;
   }> = [];

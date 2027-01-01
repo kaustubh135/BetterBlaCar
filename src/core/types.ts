@@ -65,6 +65,20 @@ export interface RideRoute {
   decodedPath: Coordinates[];
 }
 
+export interface RidePreference {
+  type: string;
+  label: string;
+}
+
+export interface RideDetails {
+  rideId: string;
+  fetchedAt: number;
+  vehicle?: string;
+  isElectric: boolean;
+  preferences: RidePreference[];
+  driverMessage?: string;
+}
+
 export interface ScoredTrip extends NormalizedTrip {
   pickupDistanceKm: number;
   dropoffDistanceKm: number;
@@ -127,6 +141,10 @@ export interface FilterState {
   max2BackOnly: boolean;
   maxPrice: number | null;
   timeWindow: TimeWindow;
+  /** Optional custom departure start time in minutes since midnight (0..1439). */
+  departureTimeMin: number | null;
+  /** Optional custom departure end time in minutes since midnight (0..1439). */
+  departureTimeMax: number | null;
   sortBy: SortMode;
   serverFacets: ServerFacetState;
   /** Multi-select filter on trip.departure.location (empty = any). */
@@ -166,4 +184,21 @@ export interface LocationSuggestion {
   types: string[];
   /** Present when resolved directly by a geocoder (e.g. Nominatim fallback). */
   coordinates?: Coordinates;
+}
+
+export interface SavedPlace {
+  id: string;
+  name: string;
+  secondaryText?: string;
+  coordinates: Coordinates;
+  placeId?: string;
+}
+
+export interface RecentSearch {
+  id: string;
+  from: SavedPlace;
+  to: SavedPlace;
+  departureDate: string;
+  requestedSeats: number;
+  searchedAt: number;
 }

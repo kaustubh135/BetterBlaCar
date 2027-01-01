@@ -27,7 +27,7 @@ export type MainToIsolatedMessage =
   | {
       channel: typeof CHANNEL_MAIN_TO_ISOLATED;
       type: "API_PASSIVE_RESPONSE";
-      endpoint: "search_v9" | "search_map" | "ride_route";
+      endpoint: "search_v9" | "search_map" | "ride_route" | "ride_details";
       url: string;
       payload: unknown;
     }

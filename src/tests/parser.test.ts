@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   extractSsrCacheFromScriptText,
+  parseRideDetailsResponse,
   parseRideRouteResponse,
   parseSearchMapResponse,
   parseSearchV9Response,
@@ -191,6 +192,59 @@ describe("BlaBlaCar parser adapters", () => {
     expect(ctx!.toLabel).toBe("Kharadi");
     expect(ctx!.requestedSeats).toBe(2);
     expect(ctx!.fromPlaceId).toBe("abc");
+  });
+
+  it("parses /ride/v3 trip_conditions driver vehicle model, EV preference, and driver note", () => {
+    const details = parseRideDetailsResponse("ride-car-1", {
+      trip_conditions: [
+        { single_fare: { code: "STANDARD" } },
+        {
+          driver: {
+            profile: {
+              info: [
+                { cancellation_rate: { code: "NEVER", label: "Never cancels" } },
+                { driver_message: { message: "Leaving strictly on time from West Express Hwy." } },
+              ],
+            },
+            preferences: [
+              { type: "NO_SMOKING", label: "No smoking" },
+              { type: "VEHICLE", label: "White Hyundai Creta" },
+              { type: "ELECTRIC_VEHICLE", label: "Electric vehicle" },
+            ],
+          },
+        },
+      ],
+    });
+
+    expect(details).not.toBeNull();
+    expect(details!.vehicle).toBe("White Hyundai Creta");
+    expect(details!.isElectric).toBe(true);
+    expect(details!.driverMessage).toBe("Leaving strictly on time from West Express Hwy.");
+
+    const noCar = parseRideDetailsResponse("ride-car-2", {
+      trip_conditions: [
+        {
+          driver: {
+            profile: { info: [] },
+            preferences: [{ type: "NO_PETS", label: "No pets" }],
+          },
+        },
+      ],
+    });
+    expect(noCar).not.toBeNull();
+    expect(noCar!.vehicle).toBeUndefined();
+    expect(noCar!.isElectric).toBe(false);
+
+    const carrierOnly = parseRideDetailsResponse("ride-car-3", {
+      trip_conditions: [
+        {
+          vehicles_information: {
+            carriers: [{ vehicle: { title: "AC Volvo Multi-Axle" } }],
+          },
+        },
+      ],
+    });
+    expect(carrierOnly?.vehicle).toBe("AC Volvo Multi-Axle");
   });
 
   it("extracts SSR __INFRASTRUCTURE__cache containing undefined values from script text", () => {

@@ -4,6 +4,8 @@ import type {
   Coordinates,
   LocationSuggestion,
   NormalizedTrip,
+  RideDetails,
+  RidePreference,
   RideRoute,
   RoutePin,
   SearchContext,
@@ -402,6 +404,87 @@ export function parseRideRouteResponse(rideId: string, raw: unknown): RideRoute 
     pins,
     polylines,
     decodedPath: decodePolylineSteps(polylines),
+  };
+}
+
+/**
+ * Parses GET /ride/v3 responses for optional car model/color (trip_conditions[].driver.preferences[type="VEHICLE"]),
+ * electric vehicle status, preferences, and driver comment.
+ */
+export function parseRideDetailsResponse(rideId: string, raw: unknown): RideDetails | null {
+  const root = asRecord(raw);
+  if (!root) return null;
+
+  const tripConditions = asArray(root.trip_conditions ?? root.tripConditions);
+  let driver: JsonRecord | null = null;
+  let carrierVehicleTitle: string | undefined;
+
+  for (const entry of tripConditions) {
+    const rec = asRecord(entry);
+    if (!rec) continue;
+    if (!driver) {
+      const candidateDriver = asRecord(rec.driver);
+      if (candidateDriver) driver = candidateDriver;
+    }
+    if (!carrierVehicleTitle) {
+      const vehInfo = asRecord(rec.vehicles_information ?? rec.vehiclesInformation);
+      for (const carrier of asArray(vehInfo?.carriers)) {
+        const title = asString(asRecord(asRecord(carrier)?.vehicle)?.title)?.trim();
+        if (title) {
+          carrierVehicleTitle = title;
+          break;
+        }
+      }
+    }
+  }
+
+  // Fallback for flat shapes if ever encountered
+  if (!driver) driver = asRecord(root.driver);
+
+  const rawPrefs = asArray(driver?.preferences);
+  const preferences: RidePreference[] = [];
+  let vehicle: string | undefined;
+  let isElectric = false;
+
+  for (const item of rawPrefs) {
+    const rec = asRecord(item);
+    const type = asString(rec?.type);
+    const label = asString(rec?.label)?.trim();
+    if (!type || !label) continue;
+    preferences.push({ type, label });
+    if (type === "VEHICLE" && !vehicle) {
+      vehicle = label;
+    } else if (type === "ELECTRIC_VEHICLE") {
+      isElectric = true;
+    }
+  }
+
+  if (!vehicle) {
+    vehicle = carrierVehicleTitle ?? asString(asRecord(root.vehicle)?.title)?.trim();
+  }
+
+  let driverMessage: string | undefined;
+  const profile = asRecord(driver?.profile);
+  for (const entry of asArray(profile?.info)) {
+    const rec = asRecord(entry);
+    const msg = asString(
+      asRecord(rec?.driver_message ?? rec?.driverMessage)?.message
+    )?.trim();
+    if (msg) {
+      driverMessage = msg;
+      break;
+    }
+  }
+
+  if (!driver && !vehicle && preferences.length === 0) return null;
+
+  return {
+    rideId,
+    fetchedAt: Date.now(),
+    vehicle,
+    isElectric,
+    preferences,
+    driverMessage,
   };
 }
 

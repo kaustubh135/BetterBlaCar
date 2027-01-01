@@ -44,7 +44,7 @@ export interface OverlayController {
   handleAuthMode: (authMode: AuthMode) => void;
   handleSsrCache: (rawCache: unknown) => void;
   handlePassiveApiResponse: (
-    endpoint: "search_v9" | "search_map" | "ride_route",
+    endpoint: "search_v9" | "search_map" | "ride_route" | "ride_details",
     url: string,
     payload: unknown
   ) => void;

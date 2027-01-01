@@ -1,6 +1,7 @@
 import {
   parseLocationDetailsResponse,
   parseLocationSuggestionsResponse,
+  parseRideDetailsResponse,
   parseRideRouteResponse,
   parseSearchMapResponse,
   parseSearchV9Response,
@@ -11,6 +12,7 @@ import type {
   Coordinates,
   LocationSuggestion,
   NormalizedTrip,
+  RideDetails,
   RideRoute,
   SearchContext,
   ServerFacetKey,
@@ -300,6 +302,37 @@ export class BlaBlaCarClient {
     const parsed = parseRideRouteResponse(rideId, json);
     if (parsed) {
       await this.cache.putRoute(parsed);
+    }
+    return parsed;
+  }
+
+  /**
+   * Lazily fetches GET /ride/v3 for a single ride to surface optional vehicle info & driver note.
+   * Cached locally for 6h and strictly rate-limited (never called during bulk route scans).
+   */
+  async getRideDetails(
+    trip: Pick<NormalizedTrip, "id" | "source">,
+    context?: Partial<SearchContext>
+  ): Promise<RideDetails | null> {
+    const cached = await this.cache.getRideDetails(trip.id);
+    if (cached) return cached;
+
+    const params = new URLSearchParams();
+    params.set("source", trip.source || "CARPOOLING");
+    params.set("id", trip.id);
+    if (context?.requestedSeats) {
+      params.set("requested_seats", String(context.requestedSeats));
+    }
+    params.set("search_origin", "SEARCH");
+    if (context?.searchUuid) params.set("search_uuid", context.searchUuid);
+    if (context?.searchFlowUuid) params.set("search_flow_uuid", context.searchFlowUuid);
+    params.set("jrny_stp", "ONE_WAY");
+
+    const url = `${this.edgeBaseUrl}/ride/v3?${params.toString()}`;
+    const json = await this.requestJson(url, "GET /ride/v3", "4.2195.0", true);
+    const parsed = parseRideDetailsResponse(trip.id, json);
+    if (parsed) {
+      await this.cache.putRideDetails(parsed);
     }
     return parsed;
   }

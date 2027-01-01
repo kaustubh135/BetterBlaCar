@@ -10,6 +10,8 @@ const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8
 const extOutDir = path.join(rootDir, "dist", "extension");
 const firefoxOutDir = path.join(rootDir, "dist", "firefox");
 const userscriptOutDir = path.join(rootDir, "dist", "userscript");
+const androidOutDir = path.join(rootDir, "dist", "android");
+const androidAssetsDir = path.join(rootDir, "apps", "android", "app", "src", "main", "assets");
 const docsDir = path.join(rootDir, "docs");
 const watchMode = process.argv.includes("--watch");
 
@@ -81,6 +83,8 @@ function prepareAssets() {
     "utf8"
   );
   fs.mkdirSync(userscriptOutDir, { recursive: true });
+  fs.mkdirSync(androidOutDir, { recursive: true });
+  fs.mkdirSync(androidAssetsDir, { recursive: true });
   fs.mkdirSync(docsDir, { recursive: true });
 }
 
@@ -158,17 +162,29 @@ async function buildAll() {
       format: "iife",
       banner: { js: userscriptBanner },
     },
+    {
+      ...commonOptions,
+      entryPoints: [path.join(rootDir, "src", "platforms", "android", "index.ts")],
+      outfile: path.join(androidOutDir, "bundle.js"),
+      format: "iife",
+      minify: true,
+    },
   ];
 
   if (watchMode) {
     const contexts = await Promise.all(configs.map((cfg) => esbuild.context(cfg)));
     await Promise.all(contexts.map((ctx) => ctx.watch()));
-    console.log("[BetterBlaCar] Watching Chrome/Edge, Firefox, and Userscript sources...");
+    console.log("[BetterBlaCar] Watching Android, Chrome/Edge, Firefox, and Userscript sources...");
   } else {
     await Promise.all(configs.map((cfg) => esbuild.build(cfg)));
     const userscriptBuilt = path.join(userscriptOutDir, "betterblacar.user.js");
     const docsUserscript = path.join(docsDir, "betterblacar.user.js");
+    const androidBuilt = path.join(androidOutDir, "bundle.js");
+    const androidAsset = path.join(androidAssetsDir, "bundle.js");
     fs.copyFileSync(userscriptBuilt, docsUserscript);
+    fs.copyFileSync(androidBuilt, androidAsset);
+    console.log(`[BetterBlaCar] Built Android bundle -> ${androidBuilt}`);
+    console.log(`[BetterBlaCar] Synced Android asset -> ${androidAsset}`);
     console.log(`[BetterBlaCar] Built Chrome/Edge MV3 -> ${extOutDir}`);
     console.log(`[BetterBlaCar] Built Firefox (Desktop & Android) -> ${firefoxOutDir}`);
     console.log(`[BetterBlaCar] Built Userscript -> ${userscriptBuilt}`);

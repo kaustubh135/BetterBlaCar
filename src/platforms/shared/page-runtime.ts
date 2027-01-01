@@ -17,7 +17,7 @@ export interface PageRuntimeCallbacks {
   onAuthSignal?: (authMode: ResolvedAuthMode) => void;
   onSsrCache?: (cache: unknown) => void;
   onPassiveApiResponse?: (
-    endpoint: "search_v9" | "search_map" | "ride_route",
+    endpoint: "search_v9" | "search_map" | "ride_route" | "ride_details",
     url: string,
     payload: unknown
   ) => void;
@@ -278,6 +278,11 @@ export function createPageRuntime(callbacks: PageRuntimeCallbacks): PageRuntimeH
             const clone = response.clone();
             void clone.json().then((payload) => {
               callbacks.onPassiveApiResponse?.("ride_route", urlStr, payload);
+            });
+          } else if (urlStr.includes("edge.blablacar.") && urlStr.includes("/ride/v3")) {
+            const clone = response.clone();
+            void clone.json().then((payload) => {
+              callbacks.onPassiveApiResponse?.("ride_details", urlStr, payload);
             });
           } else if (urlStr.includes("auth.blablacar.") && urlStr.includes("/secure-user")) {
             const clone = response.clone();

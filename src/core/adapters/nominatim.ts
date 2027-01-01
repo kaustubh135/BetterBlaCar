@@ -87,3 +87,49 @@ export async function geocodeNominatim(
 
   return suggestions;
 }
+
+/**
+ * Lightweight Nominatim reverse geocoder to show a friendly suburb/area label
+ * while the user positions a pickup or dropoff pin on the map.
+ */
+export async function reverseGeocodeNominatim(
+  coords: Coordinates,
+  fetchFn?: typeof fetch
+): Promise<string | null> {
+  const params = new URLSearchParams({
+    lat: coords.latitude.toFixed(6),
+    lon: coords.longitude.toFixed(6),
+    format: "jsonv2",
+    zoom: "16",
+    addressdetails: "1",
+  });
+  const fetchImpl = fetchFn ?? fetch;
+  const res = await fetchImpl(`https://nominatim.openstreetmap.org/reverse?${params.toString()}`, {
+    headers: { Accept: "application/json" },
+  });
+  if (!res.ok) return null;
+  const data = (await res.json()) as {
+    name?: string;
+    display_name?: string;
+    address?: Record<string, string | undefined>;
+  };
+  const addr = data.address;
+  const primary =
+    data.name ||
+    addr?.neighbourhood ||
+    addr?.suburb ||
+    addr?.quarter ||
+    addr?.road ||
+    addr?.town ||
+    addr?.city_district;
+  const city = addr?.city || addr?.town || addr?.county || addr?.state_district;
+  if (primary && city && primary.toLowerCase() !== city.toLowerCase()) {
+    return `${primary}, ${city}`;
+  }
+  if (primary) return primary;
+  if (city) return city;
+  if (data.display_name) {
+    return data.display_name.split(",").slice(0, 2).map((s) => s.trim()).join(", ");
+  }
+  return null;
+}

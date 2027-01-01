@@ -1,11 +1,13 @@
-import type { Coordinates, RideRoute } from "../types";
+import type { Coordinates, RideDetails, RideRoute } from "../types";
 
 const DB_NAME = "betterblacar_cache_v1";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_ROUTES = "routes";
 const STORE_PLACES = "places";
+const STORE_DETAILS = "ride_details";
 
 const ROUTE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+const DETAILS_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 const PLACE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 interface PlaceCacheEntry {
@@ -30,6 +32,9 @@ function openCacheDb(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(STORE_PLACES)) {
         db.createObjectStore(STORE_PLACES, { keyPath: "placeId" });
       }
+      if (!db.objectStoreNames.contains(STORE_DETAILS)) {
+        db.createObjectStore(STORE_DETAILS, { keyPath: "rideId" });
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -38,6 +43,7 @@ function openCacheDb(): Promise<IDBDatabase> {
 
 export class ClientCache {
   private memRoutes = new Map<string, RideRoute>();
+  private memDetails = new Map<string, RideDetails>();
   private memPlaces = new Map<string, PlaceCacheEntry>();
   private dbPromise: Promise<IDBDatabase> | null = null;
 
@@ -92,6 +98,49 @@ export class ClientCache {
       });
     } catch {
       // Ignore storage quota or private mode failures gracefully
+    }
+  }
+
+  async getRideDetails(rideId: string): Promise<RideDetails | null> {
+    const mem = this.memDetails.get(rideId);
+    if (mem && Date.now() - mem.fetchedAt < DETAILS_TTL_MS) {
+      return mem;
+    }
+
+    const dbP = this.getDb();
+    if (!dbP) return null;
+    try {
+      const db = await dbP;
+      const entry = await new Promise<RideDetails | undefined>((resolve, reject) => {
+        const tx = db.transaction(STORE_DETAILS, "readonly");
+        const req = tx.objectStore(STORE_DETAILS).get(rideId);
+        req.onsuccess = () => resolve(req.result as RideDetails | undefined);
+        req.onerror = () => reject(req.error);
+      });
+      if (entry && Date.now() - entry.fetchedAt < DETAILS_TTL_MS) {
+        this.memDetails.set(rideId, entry);
+        return entry;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  async putRideDetails(details: RideDetails): Promise<void> {
+    this.memDetails.set(details.rideId, details);
+    const dbP = this.getDb();
+    if (!dbP) return;
+    try {
+      const db = await dbP;
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_DETAILS, "readwrite");
+        tx.objectStore(STORE_DETAILS).put(details);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {
+      // Non-fatal
     }
   }
 

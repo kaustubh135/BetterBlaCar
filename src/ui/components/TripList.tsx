@@ -20,6 +20,7 @@ interface TripListProps {
   hasAddressFilter: boolean;
   onSelectTrip: (trip: ScoredTrip) => void;
   onFetchRoute: (trip: ScoredTrip) => void;
+  onOpenExternalUrl?: (url: string) => void;
   onScanCorridorRoutes: () => void;
   onBatchFetchRoutes: () => void;
   onWidenRadius: () => void;
@@ -35,6 +36,7 @@ interface TripCardProps {
   cardRef?: (el: HTMLDivElement | null) => void;
   onSelectTrip: (trip: ScoredTrip) => void;
   onFetchRoute: (trip: ScoredTrip) => void;
+  onOpenExternalUrl?: (url: string) => void;
 }
 
 function TripCard({
@@ -46,6 +48,7 @@ function TripCard({
   cardRef,
   onSelectTrip,
   onFetchRoute,
+  onOpenExternalUrl,
 }: TripCardProps) {
   const hasCorridor =
     trip.corridorPickupKm !== null &&
@@ -168,6 +171,14 @@ function TripCard({
             href={trip.tripUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={
+              onOpenExternalUrl
+                ? (e) => {
+                    e.preventDefault();
+                    onOpenExternalUrl(trip.tripUrl);
+                  }
+                : undefined
+            }
           >
             Book ↗
           </a>
@@ -195,6 +206,7 @@ export function TripList({
   hasAddressFilter,
   onSelectTrip,
   onFetchRoute,
+  onOpenExternalUrl,
   onScanCorridorRoutes,
   onBatchFetchRoutes,
   onWidenRadius,
@@ -301,6 +313,7 @@ export function TripList({
                 isPreview
                 onSelectTrip={onSelectTrip}
                 onFetchRoute={onFetchRoute}
+                onOpenExternalUrl={onOpenExternalUrl}
               />
             ))}
           </div>
@@ -342,6 +355,7 @@ export function TripList({
           }}
           onSelectTrip={onSelectTrip}
           onFetchRoute={onFetchRoute}
+          onOpenExternalUrl={onOpenExternalUrl}
         />
       ))}
 
@@ -386,6 +400,7 @@ export function TripList({
                   isPreview
                   onSelectTrip={onSelectTrip}
                   onFetchRoute={onFetchRoute}
+                  onOpenExternalUrl={onOpenExternalUrl}
                 />
               ))}
             </div>

@@ -121,6 +121,35 @@ describe("filtering, corridor matching, and deduplication", () => {
     expect(filtered[0]!.effectivePickupKm).toBeLessThan(0.5);
   });
 
+  it("defaults to Any distance sorted closest-first and supports custom departure time ranges", () => {
+    expect(DEFAULT_FILTER_STATE.maxPickupKm).toBeNull();
+    expect(DEFAULT_FILTER_STATE.maxDropoffKm).toBeNull();
+
+    const early = makeTrip({ id: "early", departure: { location: "Mumbai", time: "06:15", coordinates: goregaon } });
+    const mid = makeTrip({ id: "mid", departure: { location: "Mumbai", time: "08:45", coordinates: goregaon } });
+    const late = makeTrip({ id: "late", departure: { location: "Mumbai", time: "23:10", coordinates: goregaon } });
+    const overnight = makeTrip({ id: "night", departure: { location: "Mumbai", time: "01:30", coordinates: goregaon } });
+
+    const scored = scoreTrips([early, mid, late, overnight], goregaon, kharadi, new Map(), false);
+    expect(filterAndSortTrips(scored, DEFAULT_FILTER_STATE)).toHaveLength(4);
+
+    // Standard daytime range 07:30 – 11:30
+    const day = filterAndSortTrips(scored, {
+      ...DEFAULT_FILTER_STATE,
+      departureTimeMin: 7 * 60 + 30,
+      departureTimeMax: 11 * 60 + 30,
+    });
+    expect(day.map((t) => t.id)).toEqual(["mid"]);
+
+    // Overnight wraparound range 22:00 – 03:00
+    const wrap = filterAndSortTrips(scored, {
+      ...DEFAULT_FILTER_STATE,
+      departureTimeMin: 22 * 60,
+      departureTimeMax: 3 * 60,
+    });
+    expect(wrap.map((t) => t.id).sort()).toEqual(["late", "night"]);
+  });
+
   it("prefers richer 'map' source over 'ssr' when merging duplicate rides", () => {
     const ssr = makeTrip({ id: "t1", fromSource: "ssr", priceAmount: 400 });
     const map = makeTrip({ id: "t1", fromSource: "map", priceAmount: 420 });
@@ -343,5 +372,37 @@ describe("filtering, corridor matching, and deduplication", () => {
       arrivalAddressQuery: "eon it park",
     });
     expect(byLoadedAddress.map((t) => t.id)).toEqual(["t1"]);
+  });
+
+  it("scopes on-route candidates to active metadata/address filters unless ignoreMetadataFilters is set", () => {
+    const cheapAc = makeTrip({
+      id: "c1",
+      priceAmount: 420,
+      hasAirConditioning: true,
+      departure: { location: "Andheri", time: "08:00", coordinates: { latitude: 19.11, longitude: 72.86 } },
+    });
+    const priceyNoAc = makeTrip({
+      id: "c2",
+      priceAmount: 650,
+      hasAirConditioning: false,
+      departure: { location: "Borivali", time: "08:00", coordinates: { latitude: 19.23, longitude: 72.86 } },
+    });
+    const scored = scoreTrips([cheapAc, priceyNoAc], goregaon, kharadi, new Map(), true);
+    const activeFilters = {
+      ...DEFAULT_FILTER_STATE,
+      maxPickupKm: 3,
+      maxDropoffKm: 3,
+      maxPrice: 500,
+      acOnly: true,
+      departureAddressQuery: "andheri",
+    };
+
+    const filtered = getCorridorCandidates(scored, activeFilters, new Set(), goregaon, kharadi);
+    expect(filtered.map((t) => t.id)).toEqual(["c1"]);
+
+    const unfiltered = getCorridorCandidates(scored, activeFilters, new Set(), goregaon, kharadi, {
+      ignoreMetadataFilters: true,
+    });
+    expect(unfiltered.map((t) => t.id).sort()).toEqual(["c1", "c2"]);
   });
 });
